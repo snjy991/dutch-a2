@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0F6E56">
+<title>Dutch A2 Inburgering — SRS Trainer</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#F7F6F2; --card:#FFFFFF; --ink:#1F1F1D; --ink2:#5F5E5A; --ink3:#888780;
+    --line:#E8E6DE; --line2:#D3D1C7; --accent:#0F6E56; --accent2:#1D9E75; --accent-soft:#E1F5EE;
+    --c-verb:#D14C4C; --c-verb-bg:#FCEBEB; --c-verb-ink:#791F1F;
+    --c-noun:#3A7BC8; --c-noun-bg:#E6F1FB; --c-noun-ink:#0C447C;
+    --c-adj:#5A9624; --c-adj-bg:#EAF3DE; --c-adj-ink:#27500A;
+    --c-phr:#C77A1F; --c-phr-bg:#FAEEDA; --c-phr-ink:#633806;
+    --c-adv:#7960C7; --c-adv-bg:#EEEDFE; --c-adv-ink:#3C3489;
+    --m-new:#D14C4C; --m-learn:#E5A82A; --m-master:#1D9E75;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1A1A18; --card:#252522; --ink:#EFEEE8; --ink2:#B4B2A9; --ink3:#888780;
+      --line:#3A3A36; --line2:#4A4A45; --accent:#5DCAA5; --accent2:#1D9E75; --accent-soft:#0F3D2D;
+      --c-verb-bg:#3D1F1F; --c-verb-ink:#F09595;
+      --c-noun-bg:#0C2D4F; --c-noun-ink:#85B7EB;
+      --c-adj-bg:#1F3D0F; --c-adj-ink:#97C459;
+      --c-phr-bg:#3D2F0E; --c-phr-ink:#FAC775;
+      --c-adv-bg:#26215C; --c-adv-ink:#AFA9EC;
+    }
+  }
+  html,body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+  body{padding-bottom:78px;min-height:100vh}
+  .top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;z-index:10;display:flex;justify-content:space-between;align-items:center}
+  .top h1{font-size:16px;font-weight:600;color:var(--accent)}
+  .top-r{display:flex;gap:8px;align-items:center}
+  .pill{font-size:12px;color:var(--ink2);background:var(--bg);padding:4px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line)}
+  .pg{padding:14px 16px;display:none}
+  .pg.on{display:block}
+  h2{font-size:19px;font-weight:600;margin-bottom:4px}
+  h3{font-size:14px;font-weight:600;margin:16px 0 8px;color:var(--ink2);text-transform:uppercase;letter-spacing:.5px;font-size:11px}
+  p.lead{font-size:13px;color:var(--ink2);margin-bottom:14px}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 0 max(6px,env(safe-area-inset-bottom));z-index:20}
+  .nb{flex:1;background:none;border:none;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:10px;color:var(--ink3);font-family:inherit}
+  .nb.on{color:var(--accent)}
+  .nb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* HOME hero */
+  .hero{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;padding:18px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
+  .hero .due{font-size:13px;opacity:.9}
+  .hero .big{font-size:38px;font-weight:600;line-height:1.05;margin-top:2px}
+  .hero .sub{font-size:13px;opacity:.92;margin-top:4px}
+  .hero .go{margin-top:14px;background:#fff;color:var(--accent);border:none;padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;width:100%}
+  .hero .go:active{background:var(--accent-soft)}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .stat .n{font-size:22px;font-weight:600}
+  .stat .l{font-size:11px;color:var(--ink2);margin-top:2px}
+  .mastery-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:4px 0 14px}
+  .mb-new{background:var(--m-new)}
+  .mb-learn{background:var(--m-learn)}
+  .mb-master{background:var(--m-master)}
+  .mastery-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-bottom:14px}
+  .ml-item{display:flex;align-items:center;gap:5px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .dot-new{background:var(--m-new)} .dot-learn{background:var(--m-learn)} .dot-master{background:var(--m-master)}
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;text-align:left;font-family:inherit;color:inherit}
+  .qa:active{background:var(--bg)}
+  .qa svg{width:22px;height:22px;margin-bottom:6px;color:var(--accent2);stroke:currentColor;fill:none;stroke-width:1.8}
+  .qa .t{font-size:14px;font-weight:600}
+  .qa .d{font-size:11px;color:var(--ink2);margin-top:2px}
+  /* topic / library */
+  .ctrl{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .ctrl::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:6px 12px;border-radius:18px;border:1px solid var(--line2);background:var(--card);font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink2);white-space:nowrap}
+  .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .chip-color{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;cursor:pointer}
+  .sec:active{background:var(--bg)}
+  .sec-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .sec-name{font-size:14px;font-weight:600}
+  .sec-meta{font-size:11px;color:var(--ink2);margin-top:3px}
+  .sec-arrow{color:var(--ink3);font-size:18px;line-height:1}
+  .sec-bar{height:3px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+  .sec-bar i{display:block;height:100%;background:var(--accent2);transition:width .3s}
+  .week-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600;margin-right:6px}
+  /* WORD CARD */
+  .word-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;position:relative}
+  .word-card.t-verb{border-left-color:var(--c-verb)}
+  .word-card.t-noun{border-left-color:var(--c-noun)}
+  .word-card.t-adj{border-left-color:var(--c-adj)}
+  .word-card.t-phr{border-left-color:var(--c-phr)}
+  .word-card.t-adv{border-left-color:var(--c-adv)}
+  .wc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .wc-word{font-size:20px;font-weight:600;font-family:Georgia,'Times New Roman',serif}
+  .word-card.t-verb .wc-word{color:var(--c-verb)}
+  .word-card.t-noun .wc-word{color:var(--c-noun)}
+  .word-card.t-adj .wc-word{color:var(--c-adj)}
+  .word-card.t-phr .wc-word{color:var(--c-phr)}
+  .word-card.t-adv .wc-word{color:var(--c-adv)}
+  @media (prefers-color-scheme:dark){
+    .word-card.t-verb .wc-word{color:var(--c-verb-ink)}
+    .word-card.t-noun .wc-word{color:var(--c-noun-ink)}
+    .word-card.t-adj .wc-word{color:var(--c-adj-ink)}
+    .word-card.t-phr .wc-word{color:var(--c-phr-ink)}
+    .word-card.t-adv .wc-word{color:var(--c-adv-ink)}
+  }
+  .wc-master{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--ink2)}
+  .wc-master .dot{width:8px;height:8px}
+  .wc-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;margin-top:6px}
+  .b-verb{background:var(--c-verb-bg);color:var(--c-verb-ink)}
+  .b-noun{background:var(--c-noun-bg);color:var(--c-noun-ink)}
+  .b-adj{background:var(--c-adj-bg);color:var(--c-adj-ink)}
+  .b-phr{background:var(--c-phr-bg);color:var(--c-phr-ink)}
+  .b-adv{background:var(--c-adv-bg);color:var(--c-adv-ink)}
+  .wc-def{font-size:14px;color:var(--ink);margin-top:8px}
+  .wc-ex{font-size:13px;color:var(--ink2);font-style:italic;margin-top:6px;line-height:1.45}
+  .wc-hook{margin-top:8px;background:var(--c-phr-bg);color:var(--c-phr-ink);padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.4;position:relative}
+  .wc-hook::before{content:"💭 ";font-style:normal}
+  .wc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--ink3);gap:8px}
+  .wc-actions{display:flex;gap:6px}
+  .wc-act{background:none;border:1px solid var(--line2);padding:4px 9px;border-radius:6px;font-size:11px;cursor:pointer;font-family:inherit;color:var(--ink2)}
+  .wc-act:active{background:var(--bg)}
+  .wc-act.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .due-pill{font-size:10px;padding:2px 6px;border-radius:8px;background:var(--c-phr-bg);color:var(--c-phr-ink);font-weight:500}
+  .due-pill.due{background:var(--c-verb-bg);color:var(--c-verb-ink)}
+  /* REVIEW (flashcard) */
+  .flash-wrap{perspective:1000px;margin:14px 0}
+  .flash{position:relative;width:100%;min-height:340px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer}
+  .flash.flip{transform:rotateY(180deg)}
+  .flash-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .flash-back{transform:rotateY(180deg);justify-content:flex-start;text-align:left}
+  .flash-front{border-left:5px solid var(--line)}
+  .flash-front.t-verb{border-left-color:var(--c-verb)}
+  .flash-front.t-noun{border-left-color:var(--c-noun)}
+  .flash-front.t-adj{border-left-color:var(--c-adj)}
+  .flash-front.t-phr{border-left-color:var(--c-phr)}
+  .flash-front.t-adv{border-left-color:var(--c-adv)}
+  .flash-type{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-bottom:12px;font-weight:600}
+  .flash-word{font-size:42px;font-weight:600;text-align:center;font-family:Georgia,'Times New Roman',serif;line-height:1.1}
+  .flash-front.t-verb .flash-word{color:var(--c-verb)}
+  .flash-front.t-noun .flash-word{color:var(--c-noun)}
+  .flash-front.t-adj .flash-word{color:var(--c-adj)}
+  .flash-front.t-phr .flash-word{color:var(--c-phr)}
+  .flash-front.t-adv .flash-word{color:var(--c-adv)}
+  @media (prefers-color-scheme:dark){
+    .flash-front.t-verb .flash-word{color:var(--c-verb-ink)}
+    .flash-front.t-noun .flash-word{color:var(--c-noun-ink)}
+    .flash-front.t-adj .flash-word{color:var(--c-adj-ink)}
+    .flash-front.t-phr .flash-word{color:var(--c-phr-ink)}
+    .flash-front.t-adv .flash-word{color:var(--c-adv-ink)}
+  }
+  .flash-tap{font-size:11px;color:var(--ink3);margin-top:20px}
+  .flash-back .b-word{font-size:22px;font-weight:600;font-family:Georgia,serif;margin-bottom:4px}
+  .flash-back .b-def{font-size:18px;color:var(--ink);margin-top:10px}
+  .flash-back .b-ex{font-size:14px;color:var(--ink2);font-style:italic;margin-top:10px;line-height:1.5}
+  .flash-back .b-hook{margin-top:14px;background:var(--c-phr-bg);color:var(--c-phr-ink);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.4}
+  .flash-back .b-hook::before{content:"💭 ";font-style:normal}
+  .rate-row{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:14px}
+  .rate-btn{padding:11px 6px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
+  .rate-btn:active{transform:scale(.97)}
+  .rate-btn small{font-size:10px;font-weight:400;color:var(--ink3)}
+  .rate-forgot{border-color:var(--m-new);color:var(--m-new)}
+  .rate-hard{border-color:var(--c-phr);color:var(--c-phr-ink)}
+  .rate-good{border-color:var(--accent2);color:var(--accent)}
+  .rate-easy{border-color:var(--c-adj);color:var(--c-adj-ink)}
+  .review-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--ink2)}
+  .review-prog{flex:1;height:4px;background:var(--line);border-radius:2px;margin:0 10px;overflow:hidden}
+  .review-prog i{display:block;height:100%;background:var(--accent2);transition:width .3s}
+  /* QUIZ */
+  .ex-q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-bottom:12px}
+  .ex-prompt{font-size:12px;color:var(--ink2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+  .ex-word{font-size:30px;font-weight:600;text-align:center;padding:12px 0;font-family:Georgia,serif;color:var(--accent)}
+  .opt{display:block;width:100%;padding:13px 14px;margin-bottom:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+  .opt:active{background:var(--bg)}
+  .opt.correct{background:var(--c-adj-bg);border-color:var(--c-adj);color:var(--c-adj-ink);font-weight:500}
+  .opt.wrong{background:var(--c-verb-bg);border-color:var(--c-verb);color:var(--c-verb-ink)}
+  .opt:disabled{cursor:default}
+  .ex-feedback{padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:10px;display:none;line-height:1.4}
+  .ex-feedback.show{display:block}
+  .ex-feedback.ok{background:var(--c-adj-bg);color:var(--c-adj-ink)}
+  .ex-feedback.bad{background:var(--c-verb-bg);color:var(--c-verb-ink)}
+  .btn{padding:12px 18px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .btn:active{background:var(--bg)}
+  .btn-go{background:var(--accent2);color:#fff;border-color:var(--accent2);width:100%;padding:13px}
+  .btn-go:active{background:var(--accent)}
+  .btn-row{display:flex;gap:8px}
+  .btn-row .btn{flex:1}
+  .back{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--accent);font-size:14px;font-weight:500;padding:0 0 12px;cursor:pointer;font-family:inherit}
+  .back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+  /* search */
+  .search{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;font-family:inherit;color:var(--ink);margin-bottom:10px}
+  .search:focus{outline:none;border-color:var(--accent)}
+  /* result */
+  .result{text-align:center;padding:24px 12px}
+  .result .big{font-size:50px;font-weight:600;color:var(--accent)}
+  .result .sub{font-size:14px;color:var(--ink2);margin-top:4px;margin-bottom:18px}
+  .result .msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;font-size:14px;line-height:1.5}
+  /* plan */
+  .week-block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .wb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .wb-name{font-size:15px;font-weight:600;color:var(--accent)}
+  .wb-target{font-size:11px;color:var(--ink2)}
+  .wb-task{font-size:13px;color:var(--ink);line-height:1.5;padding:3px 0 3px 14px;position:relative}
+  .wb-task::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--accent2)}
+  .wb-dates{font-size:11px;color:var(--ink3);margin-top:4px}
+  .tip{background:var(--c-phr-bg);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:13px;line-height:1.5;color:var(--c-phr-ink);border-left:3px solid var(--c-phr)}
+  .tip strong{display:block;margin-bottom:3px}
+  .reset-btn{background:none;border:none;color:var(--c-verb);font-size:13px;text-decoration:underline;cursor:pointer;margin-top:14px;font-family:inherit}
+  /* how-to */
+  .howto{margin-bottom:8px}
+  .howto-step{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;align-items:flex-start}
+  .howto-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .howto-body{flex:1;min-width:0}
+  .howto-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+  .howto-text{font-size:13px;color:var(--ink2);line-height:1.5}
+  /* welcome */
+  .welcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;position:relative}
+  .welcome-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .welcome-title{font-size:16px;font-weight:600;color:var(--accent)}
+  .welcome-close{background:none;border:none;font-size:24px;line-height:1;color:var(--ink3);cursor:pointer;padding:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:inherit}
+  .welcome-close:active{color:var(--ink)}
+  .welcome-got{margin-top:8px;background:var(--accent2);color:#fff;border:none;padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;width:100%}
+  .welcome-got:active{background:var(--accent)}
+  .show-howto{background:none;border:1px solid var(--line);color:var(--ink2);font-size:12px;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit;margin-bottom:12px;display:flex;align-items:center;gap:5px}
+  .show-howto::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--bg);font-weight:600;font-size:11px}
+  .show-howto:active{background:var(--bg)}
+  .sync-row{display:flex;gap:8px;margin-bottom:8px}
+  .sync-row .btn{flex:1}
+  .sync-msg{padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:10px;display:none;line-height:1.4}
+  .sync-msg.show{display:block}
+  .sync-msg.ok{background:var(--c-adj-bg);color:var(--c-adj-ink)}
+  .sync-msg.bad{background:var(--c-verb-bg);color:var(--c-verb-ink)}
+  /* speaker buttons */
+  .speak-btn{background:var(--bg);border:1px solid var(--line);width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent);padding:0;flex-shrink:0;font-family:inherit}
+  .speak-btn:active{background:var(--accent);color:#fff;transform:scale(.95)}
+  .speak-btn.speaking{background:var(--accent);color:#fff;animation:pulse 1s ease-in-out infinite}
+  .speak-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .flash-speak{background:none;border:1.5px solid var(--accent);color:var(--accent);padding:8px 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;margin-top:18px}
+  .flash-speak:active{background:var(--accent);color:#fff}
+  .flash-speak.speaking{background:var(--accent);color:#fff}
+  .flash-speak svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .speak-btn-row{background:var(--bg);border:1px solid var(--line);padding:8px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-family:inherit;color:var(--ink2);margin-top:10px}
+  .speak-btn-row:active{background:var(--accent-soft);color:var(--accent)}
+  .speak-btn-row svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+  /* toggle */
+  .auto-speak-row{margin-bottom:14px}
+  .toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--ink2);padding:6px 0}
+  .toggle input{display:none}
+  .toggle-track{width:36px;height:20px;background:var(--line2);border-radius:10px;position:relative;transition:background .2s}
+  .toggle-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:left .2s}
+  .toggle input:checked + .toggle-track{background:var(--accent2)}
+  .toggle input:checked + .toggle-track .toggle-thumb{left:18px}
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;font-size:11px}
+  .legend .lg{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+  .lg .sw{width:8px;height:8px;border-radius:2px}
+  .empty{text-align:center;padding:40px 20px;color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>Dutch A2 Inburgering</h1>
+  <div class="top-r">
+    <div class="pill" id="streak-pill">🔥 0d</div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="pg on" id="pg-home">
+  <div class="welcome" id="welcome">
+    <div class="welcome-head">
+      <div class="welcome-title">How to use this app</div>
+      <button class="welcome-close" onclick="dismissWelcome()" aria-label="Hide">×</button>
+    </div>
+    <div class="howto">
+      <div class="howto-step">
+        <div class="howto-num">1</div>
+        <div class="howto-body">
+          <div class="howto-title">Open the app each morning</div>
+          <div class="howto-text">Tap "Start review session" below. It shows whatever words are due today based on your spaced repetition schedule.</div>
+        </div>
+      </div>
+      <div class="howto-step">
+        <div class="howto-num">2</div>
+        <div class="howto-body">
+          <div class="howto-title">After review, learn new words</div>
+          <div class="howto-text">Tap "This week" to add new words from your current week's topic. Aim for 10-15 new words per session.</div>
+        </div>
+      </div>
+      <div class="howto-step">
+        <div class="howto-num">3</div>
+        <div class="howto-body">
+          <div class="howto-title">Rate yourself honestly</div>
+          <div class="howto-text">After each flashcard, pick Forgot / Hard / Good / Easy. The schedule depends on it — "Forgot" is not failure, it's how the app knows to show that word again sooner.</div>
+        </div>
+      </div>
+      <div class="howto-step">
+        <div class="howto-num">4</div>
+        <div class="howto-body">
+          <div class="howto-title">Sunday: check Stats</div>
+          <div class="howto-text">Review your "Weakest words" before moving to the next week. Drill these for 15 minutes — they're where you lose exam points.</div>
+        </div>
+      </div>
+    </div>
+    <button class="welcome-got" onclick="dismissWelcome()">Got it, let's start →</button>
+  </div>
+
+  <button class="show-howto" id="show-howto" onclick="showWelcome()" style="display:none">How to use this app</button>
+
+  <div class="hero">
+    <div class="due">Today's review</div>
+    <div class="big" id="h-due">0 words</div>
+    <div class="sub" id="h-sub">Spaced repetition keeps words in long-term memory</div>
+    <button class="go" onclick="startReview()">Start review session →</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat"><div class="n" id="s-known">0</div><div class="l">Mastered</div></div>
+    <div class="stat"><div class="n" id="s-learn">0</div><div class="l">Learning</div></div>
+    <div class="stat"><div class="n" id="s-new">0</div><div class="l">Not started</div></div>
+    <div class="stat"><div class="n" id="s-acc">—</div><div class="l">Accuracy</div></div>
+  </div>
+
+  <div class="auto-speak-row">
+    <label class="toggle">
+      <input type="checkbox" id="auto-speak" onchange="toggleAutoSpeak()">
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+      <span class="toggle-label">Auto-pronounce on new card</span>
+    </label>
+  </div>
+
+  <div class="mastery-bar" id="mbar">
+    <div class="mb-master" id="mb-m" style="width:0"></div>
+    <div class="mb-learn" id="mb-l" style="width:0"></div>
+    <div class="mb-new" id="mb-n" style="width:0"></div>
+  </div>
+  <div class="mastery-legend">
+    <span class="ml-item"><span class="dot dot-master"></span> Mastered</span>
+    <span class="ml-item"><span class="dot dot-learn"></span> Learning</span>
+    <span class="ml-item"><span class="dot dot-new"></span> New / Hard</span>
+  </div>
+
+  <h3>Quick practice</h3>
+  <div class="quick">
+    <button class="qa" onclick="startReview('due')">
+      <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div class="t">Due now</div>
+      <div class="d" id="qa-due">0 words</div>
+    </button>
+    <button class="qa" onclick="startReview('week')">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10"/></svg>
+      <div class="t">This week</div>
+      <div class="d" id="qa-week">Week 1 words</div>
+    </button>
+    <button class="qa" onclick="startQuiz('multi')">
+      <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+      <div class="t">Quiz: meaning</div>
+      <div class="d">Pick correct meaning</div>
+    </button>
+    <button class="qa" onclick="startQuiz('reverse')">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3.51-7.13M21 4v5h-5"/></svg>
+      <div class="t">Quiz: word</div>
+      <div class="d">Pick correct Dutch</div>
+    </button>
+  </div>
+
+  <h3>Topics</h3>
+  <div id="sec-list"></div>
+</div>
+
+<!-- LIBRARY -->
+<div class="pg" id="pg-lib">
+  <h2>Library</h2>
+  <p class="lead">All 470 words. Tap any word for actions.</p>
+  <input type="search" class="search" id="lib-search" placeholder="Search Dutch or English..." oninput="renderLib()">
+  <div class="ctrl">
+    <button class="chip on" data-f="all" onclick="setLibFilter('all')">All</button>
+    <button class="chip" data-f="due" onclick="setLibFilter('due')">Due</button>
+    <button class="chip" data-f="new" onclick="setLibFilter('new')"><span class="dot dot-new"></span> New</button>
+    <button class="chip" data-f="learn" onclick="setLibFilter('learn')"><span class="dot dot-learn"></span> Learning</button>
+    <button class="chip" data-f="master" onclick="setLibFilter('master')"><span class="dot dot-master"></span> Mastered</button>
+  </div>
+  <div class="ctrl">
+    <button class="chip on" data-t="all" onclick="setLibType('all')">All types</button>
+    <button class="chip" data-t="verb" onclick="setLibType('verb')"><span class="chip-color" style="background:var(--c-verb)"></span>Verbs</button>
+    <button class="chip" data-t="noun" onclick="setLibType('noun')"><span class="chip-color" style="background:var(--c-noun)"></span>Nouns</button>
+    <button class="chip" data-t="adj" onclick="setLibType('adj')"><span class="chip-color" style="background:var(--c-adj)"></span>Adjectives</button>
+    <button class="chip" data-t="phr" onclick="setLibType('phr')"><span class="chip-color" style="background:var(--c-phr)"></span>Phrases</button>
+    <button class="chip" data-t="adv" onclick="setLibType('adv')"><span class="chip-color" style="background:var(--c-adv)"></span>Other</button>
+  </div>
+  <div id="lib-count" class="lead"></div>
+  <div id="lib-list"></div>
+</div>
+
+<!-- TOPIC VIEW -->
+<div class="pg" id="pg-topic">
+  <button class="back" onclick="navTo('home')"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Topics</button>
+  <h2 id="t-title">Topic</h2>
+  <p class="lead" id="t-hint"></p>
+  <div class="btn-row" style="margin-bottom:12px">
+    <button class="btn-go" onclick="reviewTopic()">Review words →</button>
+  </div>
+  <div id="t-list"></div>
+</div>
+
+<!-- REVIEW (flashcard) -->
+<div class="pg" id="pg-review">
+  <button class="back" onclick="cancelReview()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> End session</button>
+  <div class="review-meta" id="r-meta">
+    <span id="r-prog-text">1 / 10</span>
+    <div class="review-prog"><i id="r-prog-bar" style="width:0"></i></div>
+    <span id="r-streak"></span>
+  </div>
+  <div id="r-flash-area">
+    <div class="flash-wrap">
+      <div class="flash" id="flash" onclick="flipCard()">
+        <div class="flash-face flash-front" id="ff">
+          <div class="flash-type" id="ff-type">VERB</div>
+          <div class="flash-word" id="ff-word">—</div>
+          <button class="flash-speak" onclick="event.stopPropagation();speakCurrent()" aria-label="Pronounce">
+            <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+            <span>Listen</span>
+          </button>
+          <div class="flash-tap">Tap card to reveal meaning</div>
+        </div>
+        <div class="flash-face flash-back" id="fb">
+          <div class="flash-type" id="fb-type">VERB</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="b-word" id="fb-word">—</div>
+            <button class="speak-btn" onclick="event.stopPropagation();speakCurrent()" aria-label="Pronounce">
+              <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+            </button>
+          </div>
+          <div class="b-def" id="fb-def">—</div>
+          <div class="b-ex" id="fb-ex">—</div>
+          <button class="speak-btn-row" onclick="event.stopPropagation();speakCurrentExample()" aria-label="Pronounce example">
+            <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/></svg>
+            <span>Listen to example</span>
+          </button>
+          <div class="b-hook" id="fb-hook">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="rate-row" id="rate-row" style="display:none">
+      <button class="rate-btn rate-forgot" onclick="rate(0)">Forgot<small>see in 10 min</small></button>
+      <button class="rate-btn rate-hard" onclick="rate(1)">Hard<small>see in 1 day</small></button>
+      <button class="rate-btn rate-good" onclick="rate(2)">Good<small>see in 3 days</small></button>
+      <button class="rate-btn rate-easy" onclick="rate(3)">Easy<small>see in 1 week+</small></button>
+    </div>
+  </div>
+  <div id="r-done-area" style="display:none"></div>
+</div>
+
+<!-- QUIZ -->
+<div class="pg" id="pg-quiz">
+  <button class="back" onclick="navTo('home')"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Stop</button>
+  <div class="review-meta">
+    <span id="q-prog-text">1 / 10</span>
+    <div class="review-prog"><i id="q-prog-bar" style="width:0"></i></div>
+    <span id="q-score">0</span>
+  </div>
+  <div id="quiz-body"></div>
+</div>
+
+<!-- STATS -->
+<div class="pg" id="pg-stats">
+  <h2>Your stats</h2>
+  <p class="lead">All progress saved on this device.</p>
+
+  <div class="stats-grid">
+    <div class="stat"><div class="n" id="st-total">0</div><div class="l">Total reviews</div></div>
+    <div class="stat"><div class="n" id="st-streak">0</div><div class="l">Day streak</div></div>
+    <div class="stat"><div class="n" id="st-acc">—</div><div class="l">Accuracy</div></div>
+    <div class="stat"><div class="n" id="st-due">0</div><div class="l">Due now</div></div>
+  </div>
+
+  <h3>Mastery breakdown</h3>
+  <div class="mastery-bar" id="sbar2">
+    <div class="mb-master" id="sb-m"></div>
+    <div class="mb-learn" id="sb-l"></div>
+    <div class="mb-new" id="sb-n"></div>
+  </div>
+  <div class="mastery-legend">
+    <span class="ml-item"><span class="dot dot-master"></span><span id="sb-mn">0</span> mastered</span>
+    <span class="ml-item"><span class="dot dot-learn"></span><span id="sb-ln">0</span> learning</span>
+    <span class="ml-item"><span class="dot dot-new"></span><span id="sb-nn">0</span> new</span>
+  </div>
+
+  <h3>Most reviewed</h3>
+  <div id="st-most"></div>
+
+  <h3>Weakest words</h3>
+  <p class="lead">Words you keep forgetting — drill these.</p>
+  <div id="st-weak"></div>
+</div>
+
+<!-- PLAN -->
+<div class="pg" id="pg-plan">
+  <h2>Your 4-week plan</h2>
+  <p class="lead" id="plan-dates">—</p>
+
+  <h3>Tips for Hindi speakers</h3>
+  <div class="tip"><strong>Dutch 'g' sound</strong>Like clearing your throat. Practice: goed, gaan, groot, geld.</div>
+  <div class="tip"><strong>Word order trick</strong>Long sentence = verb at the END. "Ik wil morgen naar de markt gaan."</div>
+  <div class="tip"><strong>Writing exam openers</strong>Formal: "Geachte heer/mevrouw" Closing: "Met vriendelijke groet"</div>
+  <div class="tip"><strong>Forgot a word?</strong>Say "Hoe zeg je... in het Nederlands?" Examiners love this!</div>
+  <div class="tip"><strong>Practice site</strong>inburgeringonline.nl — score 75%+ before booking your real exam.</div>
+
+  <h3>Weekly schedule</h3>
+  <div id="plan-list"></div>
+
+  <h3>Sync between devices</h3>
+  <p class="lead">Export your progress here, then import on another device. Use this anytime you switch phone/laptop or want a backup.</p>
+  <div class="sync-row">
+    <button class="btn" onclick="exportProgress()">Export progress</button>
+    <button class="btn" onclick="document.getElementById('import-file').click()">Import progress</button>
+    <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importProgress(event)">
+  </div>
+  <div id="sync-msg" class="sync-msg"></div>
+
+  <button class="reset-btn" onclick="resetAll()">Reset all progress</button>
+  <div style="height:20px"></div>
+</div>
+
+<nav class="nav">
+  <button class="nb on" data-pg="home" onclick="navTo('home')">
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>Home
+  </button>
+  <button class="nb" data-pg="lib" onclick="navTo('lib')">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Library
+  </button>
+  <button class="nb" data-pg="stats" onclick="navTo('stats')">
+    <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M10 21V4M15 21v-7M20 21V8"/></svg>Stats
+  </button>
+  <button class="nb" data-pg="plan" onclick="navTo('plan')">
+    <svg viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>Plan
+  </button>
+</nav>
+
+<script>
+/* ============ DATA ============ */
+const TOPICS = [
+  { id:'super', week:1, name:'Super Common Words', desc:'Appear in every exam text', words:[
+    ['Niet','phr','Not','Ik wil dat niet doen.','Most-used Dutch word — niet = nahi'],
+    ['Nu','adv','Now','Kom je nu naar huis?','Nu = Now — short and easy'],
+    ['Al','adv','Already','Ik ben al klaar met eten.','Al klaar = already done'],
+    ['Alleen','adj','Only / Alone','Ik woon hier alleen.','Alone → Alleen'],
+    ['Eerst','adv','First','Eerst eten, dan werken.','First = Eerst'],
+    ['Hoe','phr','How','Hoe gaat het met jou?','Hoe = How — same meaning'],
+    ['Wanneer','phr','When','Wanneer kom je?','Wan-neer = Kab'],
+    ['Daar','adv','There','De winkel is daar.','Daar = Wahan'],
+    ['Wel','adv','Indeed / Yes','Ik wil wel meegaan.','Well yes! → Wel'],
+    ['Ook','adv','Also / Too','Ik ga ook mee.','Ook = Bhi'],
+  ]},
+  { id:'pron', week:1, name:'Pronouns & People', desc:'Used in every sentence', words:[
+    ['Ik','noun','I','Ik ben Indiër.','Ik = Main — most used word!'],
+    ['Jij / Je','noun','You (singular)','Jij bent aardig.','Jij = Tu/Aap'],
+    ['U','noun','You (formal)','Mag ik u iets vragen?','U = Aap (formal) — for officials'],
+    ['Hij','noun','He','Hij komt morgen.','Hij = Woh (male)'],
+    ['Zij / Ze','noun','She / They','Zij is mijn zus.','Zij/Ze = Woh — context tells'],
+    ['Het','noun','It','Het is koud vandaag.','Het = Yeh/Woh (it)'],
+    ['Wij / We','noun','We','Wij gaan naar Amsterdam.','Wij = Hum'],
+    ['Jullie','noun','You (plural)','Wat doen jullie?','Jullie = Aap log'],
+    ['Mij / Me','noun','Me','Help mij alstublieft.','Help mij = help me'],
+    ['Hem','noun','Him','Ik zie hem morgen.','Ik zie hem = I see him'],
+    ['Haar','noun','Her','Ik geef haar een cadeau.','Both her (object) AND her (possessive)'],
+    ['Ons','noun','Us / Our','Hij helpt ons.','Ons = Humein/Hamara'],
+    ['Hen / Ze','noun','Them','Ik bel hen morgen.','Ik bel hen = I call them'],
+    ['Mijn','adj','My','Mijn naam is...','Mijn sounds like "mine"!'],
+    ['Jouw / Je','adj','Your','Wat is jouw adres?','Jij → Jouw (you → your)'],
+    ['Zijn','verb','His / To be','Dat is zijn boek.','Tricky! Two meanings'],
+    ['Hun','adj','Their','Hun huis is groot.','Hun huis = their house'],
+    ['Uw','adj','Your (formal)','Wat is uw naam?','Uw = Aapka (gemeente letters)'],
+    ['Man','noun','Man','Die man is mijn vader.','Man = Aadmi — same!'],
+    ['Vrouw','noun','Woman','De vrouw woont hier.','Vrouw = Aurat'],
+    ['Jongen','noun','Boy','De jongen speelt buiten.','Jong = young → boy'],
+    ['Meisje','noun','Girl','Het meisje is acht jaar.','-je makes it small/young'],
+    ['Kind','noun','Child','Mijn kind gaat naar school.','Kind people have kids'],
+    ['Vader','noun','Father','Mijn vader werkt veel.','Like Darth Vader!'],
+    ['Moeder','noun','Mother','Mijn moeder kookt lekker.','Moeder = Maa'],
+    ['Broer','noun','Brother','Ik heb één broer.','Broer = Bhai'],
+    ['Zuster','noun','Sister','Mijn zuster woont in India.','Zuster = Behen'],
+    ['Tante','noun','Aunt','Mijn tante is aardig.','Tante = Chachi'],
+    ['Oom','noun','Uncle','Mijn oom werkt hier.','Oom = Chacha/Mama'],
+    ['Vriend','noun','Friend','Hij is mijn beste vriend.','Vriend = Dost'],
+    ['Buur','noun','Neighbour','Mijn buur is aardig.','Buur = Padosi'],
+    ['Iemand','noun','Someone','Is daar iemand?','Iemand = Koi'],
+    ['Niemand','noun','Nobody','Niemand weet het.','Niet + iemand = nobody'],
+    ['Iedereen','noun','Everyone','Iedereen is welkom.','Iedereen = Sabhi'],
+    ['Zelf','noun','Self','Ik doe het zelf.','Ikzelf = myself'],
+  ]},
+  { id:'health', week:1, name:'Health & Body', desc:'Doctor, pharmacy, appointments', words:[
+    ['Ziek','adj','Sick','Ik ben vandaag ziek.','Seek a doctor when ziek!'],
+    ['Pijn','noun','Pain','Ik heb pijn in mijn rug.','Pine karna = pijn hona'],
+    ['Hulp','noun','Help','Ik heb hulp nodig.','Hulp = Help — almost same'],
+    ['Voelen','verb','To feel','Ik voel me niet goed.','Fuel your feelings = voelen'],
+    ['Horen','verb','To hear','Ik kan u niet horen.','Horn bajta = you hear it'],
+    ['Mond','noun','Mouth','Open uw mond.','Mond = Muh — close sound'],
+    ['Neus','noun','Nose','Mijn neus is verstopt.','"Noose" shape like a nose'],
+    ['Oor','noun','Ear','Mijn oor doet pijn.','Oor = Kaan — just 3 letters'],
+    ['Voet','noun','Foot','Mijn voet is gebroken.','Voet → Foot'],
+    ['Knie','noun','Knee','Mijn knie doet pijn.','Knie = Knee — exactly!'],
+    ['Bloed','noun','Blood','Ik heb bloed verloren.','Bloed → Blood'],
+    ['Wachten','verb','To wait','Ik moet 30 minuten wachten.','Watch the clock = wachten'],
+    ['Dokter','noun','Doctor','Ik ga naar de dokter.','Dokter = Doctor — same!'],
+  ]},
+  { id:'home', week:1, name:'Daily Life & Home', desc:'Housing, schedules, everyday', words:[
+    ['Tafel','noun','Table','De tafel is van hout.','Tafel → Table — same root'],
+    ['Maaltijd','noun','Meal','De maaltijd is klaar.','Maal-tijd = Meal-time'],
+    ['Slaap','noun','Sleep','Ik heb slaap nodig.','Sl- sounds like sleep'],
+    ['Nacht','noun','Night','Goedenacht!','German Nacht = Night'],
+    ['Koud','adj','Cold','Het is koud buiten.','Koud → Cold — swap letters'],
+    ['Licht','noun','Light','Het licht is aan.','Licht = Light — almost identical'],
+    ['Droom','noun','Dream','Ik had een rare droom.','Drum beats in dreams'],
+    ['Zomer','noun','Summer','In de zomer is het warm.','Zomer sounds warm'],
+    ['Vrij','adj','Free','Ben je vrij vrijdag?','Vrij = Free — same'],
+    ['Oud','adj','Old','Mijn fiets is oud.','Oud = Purana'],
+  ]},
+  { id:'forms', week:1, name:'Official Letters & Forms', desc:'Gemeente letters, exam reading', words:[
+    ['Nummer','noun','Number','Wat is uw nummer?','Same sound as number'],
+    ['Lijst','noun','List','Hier is de lijst.','Lijst = List'],
+    ['Probleem','noun','Problem','Er is een probleem.','Add an "e" to problem'],
+    ['Resultaat','noun','Result','Het resultaat is goed.','Resultaat = Result'],
+    ['Functie','noun','Function','Wat is uw functie?','Almost identical'],
+    ['Conclusie','noun','Conclusion','Mijn conclusie is...','Almost identical'],
+    ['Positie','noun','Position','Mijn positie is...','Almost identical'],
+    ['Artikel','noun','Article','Lees dit artikel.','Artikel = Article'],
+    ['Datum','noun','Date','Wat is de datum?','Datum = Date — Latin root'],
+    ['Reden','noun','Reason','Wat is de reden?','Reden = Reason'],
+    ['Antwoord','noun','Answer','Geef uw antwoord.','Ant-woord = Jawab'],
+    ['Formulier','noun','Form','Vul het formulier in.','Formulier = Form'],
+  ]},
+  { id:'work', week:1, name:'Work & Study', desc:'Job emails, study texts', words:[
+    ['Studeren','verb','To study','Ik studeer Nederlands.','Studeren = Study'],
+    ['Helpen','verb','To help','Kunt u mij helpen?','Helpen = Help'],
+    ['Organiseren','verb','To organise','Ik organiseer een feest.','Same root'],
+    ['Praktijk','noun','Practice','In de praktijk werkt het.','Same root'],
+    ['Activiteit','noun','Activity','Welke activiteit doen we?','Same root'],
+    ['Kwaliteit','noun','Quality','De kwaliteit is goed.','Same root'],
+    ['Discussie','noun','Discussion','Een goede discussie.','Same root'],
+    ['Bezig','adj','Busy','Ik ben bezig met werk.','Bezig = Vyast'],
+    ['Werken','verb','To work','Ik werk in een ziekenhuis.','Werk = Work'],
+  ]},
+  { id:'rel', week:1, name:'Relationships', desc:'Family, feelings, social', words:[
+    ['Vriendelijk','adj','Friendly','Mijn buur is vriendelijk.','Vriend (friend) → vriendelijk'],
+    ['Relatie','noun','Relationship','We hebben een goede relatie.','Relatie = Relationship'],
+    ['Geluk','noun','Luck / Happiness','Veel geluk!','Geluk = Khushi'],
+    ['Liefde','noun','Love','Liefde is mooi.','Liefde = Pyaar'],
+    ['Trouwen','verb','To marry','We gaan trouwen.','Trouwen = Shaadi karna'],
+    ['Getrouwd','adj','Married','Ik ben getrouwd.','Ge-trouwd = Shaadishuda'],
+    ['Gezin','noun','Family (nuclear)','Mijn gezin woont hier.','Gezin = own family'],
+    ['Familie','noun','Family (extended)','Mijn familie is in India.','Familie = Family'],
+  ]},
+  { id:'time', week:2, name:'Numbers, Time & Dates', desc:'Every appointment text', words:[
+    ['Een','adj','One','Ik heb een kind.','Een = Ek'],
+    ['Twee','adj','Two','Twee koffie alstublieft.','Twee → Two'],
+    ['Drie','adj','Three','Drie uur.','Drie → Three'],
+    ['Vier','adj','Four','Vier mensen.','Vier = Chaar'],
+    ['Vijf','adj','Five','Vijf euro.','Vijf → Five (v/f swap)'],
+    ['Zes','adj','Six','Zes uur.','Zes → Six'],
+    ['Zeven','adj','Seven','Zeven dagen.','Zeven = Seven'],
+    ['Acht','adj','Eight','Acht uur.','Acht → Eight'],
+    ['Negen','adj','Nine','Negen euro.','Negen → Nine'],
+    ['Tien','adj','Ten','Tien minuten.','Tien = Das/Ten'],
+    ['Twintig','adj','Twenty','Twintig euro.','Twin-tig = Bees'],
+    ['Dertig','adj','Thirty','Dertig minuten.','Der-tig = Tees'],
+    ['Honderd','adj','Hundred','Honderd euro.','Honderd = Hundred'],
+    ['Duizend','adj','Thousand','Duizend mensen.','Dui-zend = Hazaar'],
+    ['Uur','noun','Hour','Een uur lang.','Uur = Ghanta'],
+    ['Minuut','noun','Minute','Tien minuten.','Minuut = Minute'],
+    ['Dag','noun','Day','Goede dag!','Dag = Din'],
+    ['Week','noun','Week','Volgende week.','Week = Hafta'],
+    ['Maand','noun','Month','Deze maand.','Maand = Mahina'],
+    ['Jaar','noun','Year','Dit jaar.','Jaar = Saal'],
+    ['Vandaag','adv','Today','Ik werk vandaag.','Van-daag = Aaj'],
+    ['Gisteren','adv','Yesterday','Gisteren regende het.','Gisteren = Kal (past)'],
+    ['Morgen','adv','Tomorrow','Tot morgen!','Morgen = Kal (future)'],
+    ['Volgende','adj','Next','Volgende week.','Volgende = Agla'],
+    ['Vorige','adj','Previous','Vorige maand.','Vorige = Pichla'],
+    ['Ochtend','noun','Morning','Goedemorgen!','Ochtend = Subah'],
+    ['Middag','noun','Afternoon','Goedemiddag!','Mid-dag = Dopahar'],
+    ['Avond','noun','Evening','Goedenavond!','Avond = Shaam'],
+    ['Vroeg','adj','Early','Ik sta vroeg op.','Vroeg = Jaldi'],
+    ['Laat','adj','Late','Ik ben te laat.','Laat = Late'],
+    ['Altijd','adv','Always','Ik ben altijd op tijd.','Al-tijd = Hamesha'],
+    ['Nooit','adv','Never','Ik kom nooit te laat.','Nooit = Kabhi nahi'],
+    ['Soms','adv','Sometimes','Soms regent het.','Soms = Kabhi kabhi'],
+    ['Vaak','adv','Often','Ik ga vaak naar de markt.','Vaak = Aksar'],
+    ['Maandag','noun','Monday','Op maandag werk ik.','Maan = Moon → Monday'],
+    ['Dinsdag','noun','Tuesday','Op dinsdag.','Dins-dag'],
+    ['Woensdag','noun','Wednesday','Op woensdag.','Woens-dag'],
+    ['Donderdag','noun','Thursday','Op donderdag.','Donder = Thunder → Thor'],
+    ['Vrijdag','noun','Friday','Op vrijdag.','Vrij = Free → TGIF'],
+    ['Zaterdag','noun','Saturday','Op zaterdag.','Zater-dag'],
+    ['Zondag','noun','Sunday','Op zondag.','Zon = Sun → Sunday'],
+    ['Januari','noun','January','In januari is het koud.','Same as English'],
+    ['Februari','noun','February','In februari.','Same as English'],
+    ['Maart','noun','March','In maart.','Maart = March'],
+    ['Juni','noun','June','In juni.','Juni = June'],
+    ['Juli','noun','July','In juli.','Juli = July'],
+    ['Augustus','noun','August','In augustus.','Augustus = August'],
+    ['September','noun','September','In september.','Same as English'],
+    ['Oktober','noun','October','In oktober.','Oktober = October'],
+    ['November','noun','November','In november.','Same as English'],
+    ['December','noun','December','In december.','Same as English'],
+    ['Half','adj','Half','Een half uur.','Half = Aadha'],
+    ['Kwart','adj','Quarter','Kwart over drie.','Kwart = Quarter'],
+    ['Om','phr','At (time)','Om drie uur.','Om drie uur = at three'],
+    ['Tot','phr','Until','Tot morgen!','Tot = Tak'],
+  ]},
+  { id:'trans', week:2, name:'Transport & Directions', desc:'Travel, addresses, getting around', words:[
+    ['Trein','noun','Train','Ik neem de trein.','Trein = Train'],
+    ['Bus','noun','Bus','De bus is laat.','Bus = Bus'],
+    ['Fiets','noun','Bicycle','Ik ga met de fiets.','Fiets = Cycle — Dutch classic'],
+    ['Auto','noun','Car','Mijn auto is kapot.','Auto = Gaadi'],
+    ['Tram','noun','Tram','De tram stopt hier.','Tram = Tram'],
+    ['Metro','noun','Metro','De metro is snel.','Metro = Metro'],
+    ['Station','noun','Station','Bij het station.','Station = Station'],
+    ['Halte','noun','Bus stop','De halte is dichtbij.','Halte = stop place'],
+    ['Vliegtuig','noun','Airplane','Het vliegtuig vertrekt.','Vlieg=fly + tuig=craft'],
+    ['Luchthaven','noun','Airport','Schiphol is een luchthaven.','Lucht=air + haven=port'],
+    ['Rijden','verb','To drive','Ik kan auto rijden.','Rijden = Chalana'],
+    ['Lopen','verb','To walk','Ik loop naar huis.','Lopen = Chalna'],
+    ['Rechts','adv','Right','Ga rechts.','Rechts = Daayein'],
+    ['Links','adv','Left','Ga links.','Links = Left!'],
+    ['Rechtdoor','adv','Straight ahead','Ga rechtdoor.','Recht+door = straight'],
+    ['Hier','adv','Here','Het is hier.','Hier = Yahan'],
+    ['Dichtbij','adv','Nearby','De winkel is dichtbij.','Dicht-bij = paas mein'],
+    ['Ver','adj','Far','Het is ver weg.','Ver = Door (far)'],
+    ['Noord','noun','North','In het noorden.','Noord = North'],
+    ['Zuid','noun','South','In het zuiden.','Zuid = South'],
+    ['Oost','noun','East','In het oosten.','Oost = East'],
+    ['West','noun','West','In het westen.','West = West'],
+    ['Straat','noun','Street','Wat is de straat?','Straat = Sadak'],
+    ['Weg','noun','Road / Way','De weg is dicht.','Weg = Raasta'],
+    ['Brug','noun','Bridge','Over de brug.','Brug = Pul'],
+    ['Adres','noun','Address','Wat is uw adres?','Adres = Address'],
+    ['Postcode','noun','Postcode','Mijn postcode is 1234 AB.','Postcode = Pincode'],
+    ['Kaartje','noun','Ticket','Een kaartje alstublieft.','Kaart-je = small card'],
+    ['Enkel','adj','Single','Een enkel kaartje.','Enkel = ek taraf'],
+    ['Retour','noun','Return ticket','Een retour Amsterdam.','Retour = wapsi'],
+    ['Vertraging','noun','Delay','De trein heeft vertraging.','Ver-traging = Deri'],
+    ['Perron','noun','Platform','Welk perron?','Perron = Platform'],
+    ['Richting','noun','Direction','In welke richting?','Richting = Disha'],
+    ['Reizen','verb','To travel','Ik reis vaak.','Reizen = Safar karna'],
+    ['Aankomen','verb','To arrive','Wanneer kom je aan?','Aan-komen = Aana'],
+    ['Vertrekken','verb','To depart','We vertrekken om 8 uur.','Ver-trekken = Jaana'],
+    ['Instappen','verb','To board','Instappen alstublieft.','In-stappen = andar jaana'],
+    ['Uitstappen','verb','To get off','Hier uitstappen.','Uit-stappen = bahar nikalna'],
+    ['Prijs','noun','Price','Wat is de prijs?','Prijs = Qeemat'],
+    ['Gratis','adj','Free (no cost)','Het is gratis.','Gratis = Muft'],
+    ['Kaart','noun','Map / Card','Heb je een kaart?','Kaart = Naksha'],
+    ['Duur','adj','Long (duration)','Hoe lang duurt het?','Duur = zyada waqt'],
+    ['Spoor','noun','Track','Spoor 5.','Spoor = Pagdandi'],
+    ['Kruispunt','noun','Crossroads','Bij het kruispunt.','Kruis+punt = cross point'],
+  ]},
+  { id:'shop', week:3, name:'Shopping & Money', desc:'Receipts, ads, shopping', words:[
+    ['Kopen','verb','To buy','Ik wil dit kopen.','Kopen = Khareedna'],
+    ['Betalen','verb','To pay','Hoe wilt u betalen?','Be-talen = pay karna'],
+    ['Verkopen','verb','To sell','Ze verkopen brood.','Ver-kopen = Bechna'],
+    ['Winkel','noun','Shop','De winkel is open.','Winkel = Dukan'],
+    ['Supermarkt','noun','Supermarket','In de supermarkt.','Same!'],
+    ['Markt','noun','Market','Op de markt.','Markt = Bazaar'],
+    ['Geld','noun','Money','Ik heb geen geld.','Geld = Paisa'],
+    ['Euro','noun','Euro','Tien euro.','Euro = Euro'],
+    ['Goedkoop','adj','Cheap','Dit is goedkoop.','Goed+koop = good buy'],
+    ['Duur','adj','Expensive','Dat is te duur.','Duur = Mahanga'],
+    ['Korting','noun','Discount','Veel korting!','Korting = Chhoot'],
+    ['Aanbieding','noun','Offer / Sale','In de aanbieding.','Aan-bieding = Sale'],
+    ['Rekening','noun','Bill / Invoice','De rekening graag.','Rekening = Bill'],
+    ['Kassabon','noun','Receipt','Wilt u een kassabon?','Kassa+bon = cash ticket'],
+    ['Kassa','noun','Checkout','Bij de kassa.','Kassa = cashier'],
+    ['Contant','adj','Cash','Contant betalen.','Contant = Nakad'],
+    ['Huur','noun','Rent','Mijn huur is hoog.','Huur = Kiraya'],
+    ['Kosten','noun','Costs','Wat zijn de kosten?','Kosten = Kharcha'],
+    ['Klein','adj','Small','Een klein huis.','Klein = Chhota'],
+    ['Groot','adj','Large','Een groot huis.','Groot = Bada'],
+    ['Kleur','noun','Colour','Welke kleur?','Kleur = Rang'],
+    ['Kleding','noun','Clothing','Mijn kleding is nieuw.','Kleding = Kapde'],
+    ['Schoenen','noun','Shoes','Mooie schoenen!','Schoenen = Joote'],
+    ['Open','adj','Open','De winkel is open.','Open = Khula'],
+    ['Gesloten','adj','Closed','Vandaag gesloten.','Ge-sloten = Banda'],
+    ['Openingstijden','noun','Opening hours','Wat zijn de openingstijden?','Opening + times'],
+    ['Wachtrij','noun','Queue','In de wachtrij staan.','Wacht+rij = wait row'],
+    ['Terugbetalen','verb','Refund','Kunt u terugbetalen?','Terug+betalen = pay back'],
+    ['Ruilen','verb','Exchange','Kan ik dit ruilen?','Ruilen = Badalna'],
+    ['Gewicht','noun','Weight','Wat is het gewicht?','Gewicht = Wazn'],
+    ['Kilo','noun','Kilo','Een kilo appels.','Kilo = Kilo'],
+    ['Liter','noun','Litre','Een liter melk.','Liter = Litre'],
+    ['Stuk','noun','Piece','Een stuk brood.','Stuk = Tukda'],
+    ['Paar','noun','Pair','Een paar schoenen.','Paar = Joda'],
+    ['Doos','noun','Box','Een doos chocolade.','Doos = Dabba'],
+    ['Maat','noun','Size','Welke maat?','Maat = clothing size'],
+    ['Tas','noun','Bag','Mijn tas is zwaar.','Tas = Thela'],
+    ['Portemonnee','noun','Wallet','Waar is mijn portemonnee?','French for wallet'],
+    ['Zak','noun','Pocket / Bag','In mijn zak.','Zak = Pocket'],
+    ['Verpakking','noun','Packaging','De verpakking is mooi.','Ver-pakking = packing'],
+    ['Pin','verb','Card payment','Mag ik pinnen?','Pin = PIN payment'],
+    ['Bankrekening','noun','Bank account','Mijn bankrekening.','Bank + rekening'],
+    ['Overschrijving','noun','Transfer','Een overschrijving doen.','Bank transfer'],
+    ['Aanvragen','verb','To apply for','Ik wil dit aanvragen.','Aan-vragen = aavedan'],
+  ]},
+  { id:'food', week:3, name:'Food & Eating', desc:'Daily life, restaurants, health', words:[
+    ['Eten','verb','To eat / Food','Ik wil eten.','Eten = Khana'],
+    ['Drinken','verb','To drink','Wilt u iets drinken?','"Drink" inside'],
+    ['Koken','verb','To cook','Ik kook elke dag.','Koken = Pakana'],
+    ['Ontbijt','noun','Breakfast','Ontbijt om 8 uur.','Ont-bijt = subah ka khana'],
+    ['Lunch','noun','Lunch','Wat eet je voor lunch?','Lunch = Lunch'],
+    ['Avondeten','noun','Dinner','Avondeten om 7 uur.','Avond+eten = evening food'],
+    ['Brood','noun','Bread','Een stuk brood.','Brood = Bread'],
+    ['Melk','noun','Milk','Een glas melk.','Melk = Doodh'],
+    ['Water','noun','Water','Een glas water.','Water = Paani'],
+    ['Koffie','noun','Coffee','Een kopje koffie.','Koffie = Coffee'],
+    ['Thee','noun','Tea','Een kopje thee.','Thee = Chai'],
+    ['Sap','noun','Juice','Sinaasappelsap.','Sap = Ras'],
+    ['Vlees','noun','Meat','Ik eet geen vlees.','Vlees = Maas'],
+    ['Vis','noun','Fish','Verse vis.','Vis = Machli'],
+    ['Groente','noun','Vegetables','Eet je groente.','Groente = Sabzi'],
+    ['Fruit','noun','Fruit','Eet meer fruit.','Fruit = Phal'],
+    ['Rijst','noun','Rice','Met rijst alstublieft.','Rijst = Chawal'],
+    ['Aardappel','noun','Potato','Aardappels koken.','Aard+appel = earth apple'],
+    ['Ei','noun','Egg','Een ei voor ontbijt.','Ei = Anda — 2 letters'],
+    ['Kaas','noun','Cheese','Lekkere kaas!','Kaas = Dutch cheese'],
+    ['Suiker','noun','Sugar','Met suiker?','Suiker = Chini'],
+    ['Zout','noun','Salt','Geef me het zout.','Zout = Namak'],
+    ['Soep','noun','Soup','Lekkere soep.','Soep = Soup'],
+    ['Salade','noun','Salad','Een groene salade.','Salade = Salad'],
+    ['Lekker','adj','Tasty / Nice','Dat is lekker!','Lekker = Swaadisht — super common!'],
+    ['Honger','noun','Hungry','Ik heb honger.','Honger = Bhook'],
+    ['Dorst','noun','Thirsty','Ik heb dorst.','Dorst = Pyaas'],
+    ['Bord','noun','Plate','Een schoon bord.','Bord = Thaali'],
+    ['Glas','noun','Glass','Een glas water.','Glas = Gilaas'],
+    ['Kopje','noun','Cup','Een kopje thee.','Kopje = Pyaali'],
+    ['Lepel','noun','Spoon','Met een lepel.','Lepel = Chamach'],
+    ['Vork','noun','Fork','Een vork alstublieft.','Vork = Fork'],
+    ['Mes','noun','Knife','Een scherp mes.','Mes = Chaku'],
+    ['Bestellen','verb','To order','Ik wil bestellen.','Bestellen = order dena'],
+    ['Allergisch','adj','Allergic','Ik ben allergisch.','Allergisch = Allergic'],
+    ['Vegetarisch','adj','Vegetarian','Heeft u vegetarisch?','Vegetarisch = Vegetarian'],
+    ['Smakelijk','phr','Enjoy your meal','Smakelijk eten!','= Bon Appetit'],
+    ['Olie','noun','Oil','Olijfolie.','Olie = Tel'],
+    ['Peper','noun','Pepper','Zout en peper.','Peper = Pepper'],
+    ['Boter','noun','Butter','Brood met boter.','Boter = Butter'],
+    ['Dessert','noun','Dessert','Wilt u een dessert?','Dessert = Meetha'],
+    ['Maaltijd','noun','Meal','Een goede maaltijd.','Maal-tijd = meal time'],
+    ['Nemen','verb','To take','Ik neem koffie.','Nemen = Lena'],
+  ]},
+  { id:'verbs', week:3, name:'Essential Verbs', desc:'Backbone of every sentence', words:[
+    ['Zijn','verb','To be','Ik ben blij.','Most important verb!'],
+    ['Hebben','verb','To have','Ik heb tijd.','Hebben = Rakhna'],
+    ['Worden','verb','To become','Ik word moe.','Worden = Banna'],
+    ['Gaan','verb','To go','Ik ga naar huis.','Gaan = Jaana'],
+    ['Komen','verb','To come','Kom je mee?','Komen = Aana'],
+    ['Zeggen','verb','To say','Wat zeg je?','Zeggen = Kehna'],
+    ['Vragen','verb','To ask','Ik wil iets vragen.','Vragen = Poochna'],
+    ['Weten','verb','To know (facts)','Ik weet het niet.','Weten = Jaanna'],
+    ['Kennen','verb','To know (people)','Ik ken hem.','Kennen = Pehchanna'],
+    ['Denken','verb','To think','Ik denk van wel.','Denken = Sochna'],
+    ['Maken','verb','To make','Ik maak eten.','Maken = Banana'],
+    ['Zien','verb','To see','Ik zie je morgen.','Zien = Dekhna'],
+    ['Geven','verb','To give','Geef me dat boek.','Geven = Dena'],
+    ['Zoeken','verb','To search','Ik zoek mijn sleutels.','Zoeken = Dhoondhna'],
+    ['Vinden','verb','To find','Ik vind het leuk.','Vinden = Milna'],
+    ['Sturen','verb','To send','Ik stuur een brief.','Sturen = Bhejna'],
+    ['Bellen','verb','To call','Ik bel je later.','Bellen = Phone karna'],
+    ['Schrijven','verb','To write','Ik schrijf een brief.','Schrijven = Likhna'],
+    ['Lezen','verb','To read','Ik lees een boek.','Lezen = Padhna'],
+    ['Praten','verb','To talk','We praten Nederlands.','Praten = Baat karna'],
+    ['Luisteren','verb','To listen','Ik luister naar muziek.','Luisteren = Sunna'],
+    ['Begrijpen','verb','To understand','Ik begrijp het niet.','Begrijpen = Samajhna'],
+    ['Uitleggen','verb','To explain','Kunt u dat uitleggen?','Uit-leggen = samjhana'],
+    ['Invullen','verb','To fill in','Vul het formulier in.','In-vullen = bharna (form)'],
+    ['Wonen','verb','To live / reside','Ik woon in Utrecht.','Wonen = Rehna'],
+    ['Werken','verb','To work','Ik werk hier.','Werk = Work'],
+    ['Proberen','verb','To try','Ik probeer het.','Proberen = koshish karna'],
+    ['Beginnen','verb','To start','We beginnen om 9 uur.','Beginnen = shuru karna'],
+    ['Stoppen','verb','To stop','Stop hier.','Stoppen = Stop'],
+    ['Veranderen','verb','To change','Ik wil dit veranderen.','Veranderen = Badalna'],
+    ['Regelen','verb','To arrange','Ik regel het.','Regelen = manage karna'],
+    ['Controleren','verb','To check','Ik controleer het.','Controleren = Check'],
+    ['Vergeten','verb','To forget','Ik ben het vergeten.','Ver-geten = bhool jaana'],
+    ['Herinneren','verb','To remember','Ik kan me herinneren.','Yaad karna'],
+    ['Afspreken','verb','To make appointment','Een afspraak maken.','Time fix karna'],
+    ['Afzeggen','verb','To cancel','Ik wil afzeggen.','Af-zeggen = cancel'],
+    ['Aanmelden','verb','To register','Ik wil me aanmelden.','Aan-melden = register'],
+    ['Ophalen','verb','To pick up','Ik kom je ophalen.','Op-halen = lene aana'],
+    ['Brengen','verb','To bring','Ik breng het mee.','Brengen = Lana'],
+    ['Hopen','verb','To hope','Ik hoop het.','Hopen = umeed karna'],
+    ['Willen','verb','To want','Ik wil koffie.','Willen = Chahna'],
+    ['Moeten','verb','Must / Have to','Ik moet werken.','Moeten = zaroor karna'],
+    ['Kunnen','verb','Can / Be able','Ik kan dit.','Kunnen = Sakna'],
+    ['Mogen','verb','May / Allowed','Mag ik?','Mogen = ijazat hona'],
+    ['Zitten','verb','To sit','Ik zit op de stoel.','Zitten = Baithna'],
+    ['Staan','verb','To stand','Ik sta hier.','Staan = Khada hona'],
+    ['Slagen','verb','To pass exam','Ik wil slagen!','Slagen = Pass hona — YOUR GOAL!'],
+    ['Tekenen','verb','To sign','Teken hier.','Tekenen = hastaakhar karna'],
+    ['Terugbellen','verb','To call back','Ik bel terug.','Wapas call karna'],
+    ['Opsturen','verb','To send off','Ik stuur het op.','Op-sturen = bhej dena'],
+    ['Indienen','verb','To submit','Het formulier indienen.','In-dienen = jama karna'],
+  ]},
+  { id:'conn', week:4, name:'Question Words & Connectors', desc:'Grammar glue, sentence builders', words:[
+    ['Wie','phr','Who','Wie ben jij?','Wie = Kaun'],
+    ['Wat','phr','What','Wat is dat?','Wat = Kya'],
+    ['Waar','phr','Where','Waar woon je?','Waar = Kahan'],
+    ['Waarom','phr','Why','Waarom niet?','Waar-om = Kyun'],
+    ['Welke','phr','Which','Welke wil je?','Welke = Kaun sa'],
+    ['Hoeveel','phr','How much / many','Hoeveel kost het?','Hoe-veel = Kitna'],
+    ['Hoe lang','phr','How long','Hoe lang duurt het?','Kitna lamba'],
+    ['En','phr','And','Brood en kaas.','En = Aur'],
+    ['Of','phr','Or','Koffie of thee?','Of = Ya'],
+    ['Maar','phr','But','Ik wil, maar kan niet.','Maar = Lekin'],
+    ['Want','phr','Because','Ik kom niet, want ik ben ziek.','Want in Dutch = because!'],
+    ['Dus','phr','So / Therefore','Het regent, dus blijf ik thuis.','Dus = Isliye'],
+    ['Toch','adv','Yet / Still','Toch ga ik.','Toch = Phir bhi'],
+    ['Eigenlijk','adv','Actually','Eigenlijk wil ik iets anders.','Eigenlijk = Asal mein'],
+    ['Misschien','adv','Maybe','Misschien kom ik.','Mis-schien = Shayad'],
+    ['Zeker','adv','Certainly','Zeker weten!','Zeker = Pakka'],
+    ['Bijna','adv','Almost','Ik ben er bijna.','Bijna = Lagbhag'],
+    ['Ongeveer','adv','Approximately','Ongeveer 10 euro.','Onge-veer = Takreeban'],
+    ['Precies','adv','Exactly','Precies om 3 uur.','Precies = Bilkul'],
+    ['Genoeg','adv','Enough','Dat is genoeg.','Genoeg = Kaafi'],
+    ['Heel','adv','Very','Heel leuk!','Heel leuk = very nice'],
+    ['Erg','adv','Very / Quite','Erg leuk.','Erg leuk = very nice'],
+    ['Graag','adv','Gladly / Please','Graag een koffie.','Use when ordering!'],
+    ['Even','adv','Just / Briefly','Even wachten.','Even wachten = just wait'],
+    ['Als','phr','If / When','Als het regent...','Als = Agar/Jab'],
+    ['Omdat','phr','Because','Omdat ik moe ben.','Om-dat = Kyunki'],
+    ['Terwijl','phr','While','Terwijl ik werk.','Ter-wijl = Jab ki'],
+    ['Nadat','phr','After','Nadat ik gegeten heb.','Na-dat = Baad mein'],
+    ['Voordat','phr','Before','Voordat ik ga.','Voor-dat = Pehle'],
+    ['Hoewel','phr','Although','Hoewel het regent.','Hoe-wel = Haalaanki'],
+    ['Bovendien','phr','Moreover','Bovendien is het laat.','Boven-dien'],
+    ['Echter','phr','However','Echter, ik kom niet.','Echter = Lekin'],
+    ['Verder','adv','Furthermore','Verder gaat het goed.','Verder = Aage'],
+    ['Ten slotte','phr','Finally','Ten slotte ben ik klaar.','Aakhir mein'],
+    ['Namelijk','adv','Namely','Namelijk dit:','Namelijk = Matlab'],
+    ['Zo','adv','So / Like this','Doe het zo.','Zo = Aisa'],
+    ['Te','adv','Too (much)','Te duur.','Te duur = too expensive'],
+    ['Tenzij','phr','Unless','Tenzij je komt.','Jab tak nahi'],
+    ['Totdat','phr','Until','Totdat ik kom.','Tot-dat = Jab tak'],
+    ['Zodra','phr','As soon as','Zodra ik kom.','Zo-dra = Jaise hi'],
+  ]},
+  { id:'emo', week:4, name:'Emotions & Descriptions', desc:'Speaking tests, opinions', words:[
+    ['Blij','adj','Happy','Ik ben blij.','Blij = Khush'],
+    ['Boos','adj','Angry','Mijn baas is boos.','Boos = Gussa'],
+    ['Bang','adj','Afraid','Ik ben bang.','Bang = Dara hua'],
+    ['Moe','adj','Tired','Ik ben moe.','Moe = Thaka'],
+    ['Tevreden','adj','Satisfied','Ik ben tevreden.','Te-vreden = Santusht'],
+    ['Verdrietig','adj','Sad','Ze is verdrietig.','Ver-drietig = Udaas'],
+    ['Nerveus','adj','Nervous','Ik ben nerveus.','Nerveus = Nervous'],
+    ['Rustig','adj','Calm','Het is rustig hier.','Rustig = Shant'],
+    ['Opgewonden','adj','Excited','Ik ben opgewonden.','Op-gewonden = Uttejit'],
+    ['Verbaasd','adj','Surprised','Ik ben verbaasd.','Ver-baasd = Hairan'],
+    ['Trots','adj','Proud','Ik ben trots.','Trots = Garv'],
+    ['Goed','adj','Good','Het gaat goed.','Goed = Achha'],
+    ['Slecht','adj','Bad','Het is slecht weer.','Slecht = Bura'],
+    ['Mooi','adj','Beautiful','Wat een mooi huis!','Mooi = Sundar'],
+    ['Lelijk','adj','Ugly','Dat is lelijk.','Lelijk = Badsoorat'],
+    ['Nieuw','adj','New','Een nieuwe auto.','Nieuw = Naya'],
+    ['Jong','adj','Young','Ze is jong.','Jong = Jawaan'],
+    ['Lang','adj','Long / Tall','Een lange dag.','Lang = Lamba'],
+    ['Kort','adj','Short','Een korte vakantie.','Kort = Chhota'],
+    ['Snel','adj','Fast','Snelle trein.','Snel = Tez'],
+    ['Langzaam','adj','Slow','Langzaam rijden.','Lang-zaam = Dheere'],
+    ['Makkelijk','adj','Easy','Het is makkelijk.','Mak-kelijk = Aasaan'],
+    ['Moeilijk','adj','Difficult','Nederlands is moeilijk.','Moei-lijk = Mushkil'],
+    ['Interessant','adj','Interesting','Heel interessant.','Same as English'],
+    ['Saai','adj','Boring','Wat saai!','Saai = sigh, boring!'],
+    ['Leuk','adj','Fun / Nice','Wat leuk!','Leuk = Mazedaar — super common!'],
+    ['Geweldig','adj','Wonderful','Geweldig nieuws!','Ge-weldig = Zabardast'],
+    ['Prima','adj','Fine / Great','Prima!','Prima = Theek hai'],
+    ['Belangrijk','adj','Important','Dat is belangrijk.','Be-lang-rijk = Zaroori'],
+    ['Normaal','adj','Normal','Heel normaal.','Normaal = Normal'],
+    ['Speciaal','adj','Special','Een speciale dag.','Speciaal = Special'],
+    ['Dat klopt','phr','That\u2019s right','Dat klopt!','Dat klopt = Sahi hai'],
+    ['Ik denk','phr','I think','Ik denk van wel.','Ik + denk'],
+    ['Ik vind','phr','I find / think','Ik vind het leuk.','Ik vind het leuk = I like it'],
+    ['Ik wil','phr','I want','Ik wil koffie.','Ik wil = I want'],
+    ['Zeker weten','phr','For sure','Zeker weten!','Bilkul pakka'],
+    ['Anders','adj','Different','Iets anders.','Anders = Alag'],
+    ['Hetzelfde','adj','The same','Hetzelfde graag.','Het-zelfde = Wahi'],
+    ['Liever','adv','Prefer / Rather','Ik wil liever thee.','Liever = zyada pasand'],
+    ['Ik hoop','phr','I hope','Ik hoop van wel.','Ik hoop = I hope'],
+    ['Ik kan','phr','I can','Ik kan dit.','Ik kan = I can'],
+    ['Ik moet','phr','I must','Ik moet gaan.','Ik moet = I must'],
+    ['Ik weet het','phr','I know it','Ik weet het.','Mujhe pata hai'],
+    ['Mag ik','phr','May I','Mag ik dit?','Kya main kar sakta hoon'],
+    ['Ik ben het eens','phr','I agree','Ik ben het eens.','Main sehmat hoon'],
+    ['Ik ben het oneens','phr','I disagree','Ik ben het oneens.','Main asehmat hoon'],
+    ['Gestrest','adj','Stressed','Ik ben gestrest.','Gestrest = Stressed'],
+    ['Verlegen','adj','Shy','Hij is verlegen.','Ver-legen = Sharminda'],
+    ['Zelfverzekerd','adj','Confident','Wees zelfverzekerd!','Self + sure = confident'],
+    ['Verschrikkelijk','adj','Terrible','Wat verschrikkelijk!','Ver-schrikkelijk = Bhayanak'],
+  ]},
+  { id:'house', week:4, name:'Housing & Services', desc:'Living in NL, gemeente, services', words:[
+    ['Huis','noun','House','Mijn huis is klein.','Huis = Ghar'],
+    ['Flat','noun','Flat / Apartment','Ik woon in een flat.','Flat = Flat'],
+    ['Kamer','noun','Room','Mijn kamer is klein.','Kamer = Kamra'],
+    ['Badkamer','noun','Bathroom','De badkamer is daar.','Bad+kamer = bath room'],
+    ['Slaapkamer','noun','Bedroom','Mijn slaapkamer.','Slaap+kamer = sleep room'],
+    ['Woonkamer','noun','Living room','In de woonkamer.','Woon+kamer = live room'],
+    ['Keuken','noun','Kitchen','In de keuken.','Keuken = Rasoi'],
+    ['Tuin','noun','Garden','Een mooie tuin.','Tuin = Bagicha'],
+    ['Deur','noun','Door','Doe de deur dicht.','Deur = close to "door"'],
+    ['Raam','noun','Window','Open het raam.','Raam = Khidki'],
+    ['Trap','noun','Stairs','De trap op.','Trap = Seedhi'],
+    ['Lift','noun','Elevator','De lift is kapot.','Lift = Lift'],
+    ['Huurder','noun','Tenant','Ik ben de huurder.','Huurder = Kiraya-dar'],
+    ['Verhuurder','noun','Landlord','Mijn verhuurder.','Ver-huurder = Maalik'],
+    ['Gemeente','noun','Municipality','Bij de gemeente.','Ge-meente = Nagar palika'],
+    ['Buurt','noun','Neighbourhood','Een fijne buurt.','Buurt = Mohalla'],
+    ['Buren','noun','Neighbours','Mijn buren zijn aardig.','Bu-ren = Padosi'],
+    ['Politie','noun','Police','Bel de politie!','Politie = Police'],
+    ['Brandweer','noun','Fire brigade','De brandweer komt.','Brand=fire + weer=defence'],
+    ['Ziekenhuis','noun','Hospital','In het ziekenhuis.','Zieke+huis = sick house'],
+    ['Apotheek','noun','Pharmacy','Naar de apotheek.','Apotheek = Pharmacy'],
+    ['Huisarts','noun','GP / Family doctor','Mijn huisarts.','Huis+arts = house doctor'],
+    ['Tandarts','noun','Dentist','Naar de tandarts.','Tand=tooth + arts=doctor'],
+    ['School','noun','School','Mijn kinderen gaan naar school.','School = School'],
+    ['Bibliotheek','noun','Library','In de bibliotheek.','Same root as library'],
+    ['Postkantoor','noun','Post office','Bij het postkantoor.','Post + kantoor'],
+    ['Bank','noun','Bank','Naar de bank.','Bank = Bank'],
+    ['Belastingdienst','noun','Tax office','Brief van de belastingdienst.','Belasting=tax'],
+    ['Verzekering','noun','Insurance','Mijn verzekering.','Ver-zekering = Beema'],
+    ['Paspoort','noun','Passport','Mijn paspoort.','Paspoort = Passport'],
+    ['Verblijfsvergunning','noun','Residence permit','Mijn verblijfsvergunning.','Stay + permit'],
+    ['DigiD','noun','Digital ID (NL)','Inloggen met DigiD.','Digital identity for NL'],
+    ['BSN','noun','Citizen number','Mijn BSN-nummer.','Like Aadhaar in NL'],
+    ['Uitkering','noun','Benefit','Een uitkering aanvragen.','Uit-kering = Bhatta'],
+    ['Afval','noun','Rubbish / Waste','Het afval buiten zetten.','Af-val = Kachra'],
+    ['Recyclen','verb','To recycle','We moeten recyclen.','Recyclen = Recycle'],
+    ['Schoonmaken','verb','To clean','Ik maak schoon.','Schoon=clean + maken'],
+    ['Repareren','verb','To repair','Ik moet dit repareren.','Repareren = Repair'],
+    ['Storing','noun','Breakdown / Fault','Er is een storing.','Storing = Kharabi'],
+    ['Klacht','noun','Complaint','Ik heb een klacht.','Klacht = Shikayat'],
+    ['Regels','noun','Rules','De regels zijn strikt.','Regels = Niyam'],
+    ['Contract','noun','Contract','Mijn contract.','Contract = Contract'],
+    ['Opzeggen','verb','To cancel / end','Ik wil opzeggen.','Op-zeggen = band karna'],
+    ['Vergunning','noun','Permit / Licence','Een vergunning aanvragen.','Ver-gunning = Anumati'],
+    ['Melding','noun','Report / Notice','Een melding maken.','Melding = Suchna'],
+    ['Eigenaar','noun','Owner','Ik ben de eigenaar.','Eigenaar = Maalik'],
+  ]},
+];
+
+/* 4-week plan */
+const PLAN = [
+  { week:1, focus:'Foundation', target:'Pronouns, body, daily life, forms, work', sections:['super','pron','health','home','forms','rel','work'], dayStart:0, dayEnd:6, milestone:'~97 new words (you already know ~80)' },
+  { week:2, focus:'Time + Transport', target:'Numbers, dates, getting around', sections:['time','trans'], dayStart:7, dayEnd:13, milestone:'~99 words + first practice test' },
+  { week:3, focus:'Shopping + Food + Verbs', target:'Money, eating, all action verbs', sections:['shop','food','verbs'], dayStart:14, dayEnd:20, milestone:'~138 words — verbs are key!' },
+  { week:4, focus:'Connectors + Emotions + Housing', target:'Grammar glue, opinions, gemeente, mock exam', sections:['conn','emo','house'], dayStart:21, dayEnd:27, milestone:'~136 words + mock exam Sun' },
+];
+
+/* ============ WORD POOL ============ */
+const ALL = [];
+TOPICS.forEach(t => t.words.forEach(w => {
+  ALL.push({
+    du: w[0],
+    type: w[1],
+    en: w[2],
+    ex: w[3],
+    hook: w[4],
+    topic: t.id,
+    topicName: t.name,
+    week: t.week
+  });
+}));
+const TOTAL = ALL.length;
+const BY_KEY = {};
+ALL.forEach(w => BY_KEY[w.du] = w);
+
+/* ============ STATE ============ */
+const KEY = 'dutchA2_v2';
+const today = ()=> new Date().toISOString().slice(0,10);
+const now = ()=> Date.now();
+const DAY = 86400000;
+
+const defaultState = {
+  startDate: today(),
+  cards: {},
+  totalReviews: 0, correctReviews: 0,
+  todayCount: 0, lastDay: null, streak: 0,
+  currentWeek: 1,
+  welcomeDismissed: false,
+  autoSpeak: true
+};
+
+let state = load();
+
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); return Object.assign({}, defaultState, s||{}, {cards: (s&&s.cards)||{}}); }
+  catch(e){ return JSON.parse(JSON.stringify(defaultState)); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function getCard(du){
+  if(!state.cards[du]){
+    state.cards[du] = {
+      due: now(),
+      interval: 0,
+      ease: 2.5,
+      reps: 0,
+      lapses: 0,
+      mastery: 'new',
+      ratings: [],
+      lastReviewed: null,
+      reviewCount: 0
+    };
+  }
+  return state.cards[du];
+}
+
+function tickStreak(){
+  const t = today();
+  if(state.lastDay !== t){
+    if(state.lastDay){
+      const diff = Math.round((new Date(t) - new Date(state.lastDay))/DAY);
+      state.streak = (diff===1) ? state.streak+1 : 1;
+    } else state.streak = 1;
+    state.lastDay = t;
+    state.todayCount = 0;
+  }
+}
+
+/* SRS — SM-2 inspired */
+/* rating: 0=forgot, 1=hard, 2=good, 3=easy */
+function applySRS(card, rating){
+  card.reviewCount = (card.reviewCount||0)+1;
+  card.ratings.push(rating);
+  if(card.ratings.length>20) card.ratings.shift();
+  card.lastReviewed = now();
+
+  if(rating===0){
+    card.lapses++;
+    card.reps = 0;
+    card.interval = 10/1440;
+    card.ease = Math.max(1.3, card.ease - 0.2);
+    card.mastery = 'new';
+  } else {
+    if(card.reps===0) card.interval = rating===1 ? 0.5 : (rating===2 ? 1 : 3);
+    else if(card.reps===1) card.interval = rating===1 ? 1 : (rating===2 ? 3 : 7);
+    else card.interval = card.interval * (rating===1 ? 1.2 : (rating===2 ? card.ease : card.ease * 1.3));
+    card.reps++;
+    if(rating===1) card.ease = Math.max(1.3, card.ease - 0.15);
+    else if(rating===3) card.ease = Math.min(3.0, card.ease + 0.15);
+  }
+  card.due = now() + card.interval * DAY;
+
+  const correct = card.ratings.filter(r=>r>=1).length;
+  const total = card.ratings.length;
+  if(card.reps>=3 && card.interval>=7 && (correct/total)>=0.8) card.mastery = 'master';
+  else if(card.reps>=1 && card.lapses<3 && (correct/Math.max(1,total))>=0.5) card.mastery = 'learning';
+  else card.mastery = 'new';
+}
+
+function dueCards(scope){
+  let pool = ALL.slice();
+  if(scope==='week'){
+    const wk = PLAN.find(p=>p.week===state.currentWeek);
+    if(wk) pool = ALL.filter(w => wk.sections.includes(w.topic));
+  }
+  const now_ = now();
+  return pool.filter(w=>{
+    const c = state.cards[w.du];
+    return !c || c.due <= now_;
+  });
+}
+
+function masteryCounts(){
+  let m=0,l=0,n=0;
+  ALL.forEach(w=>{
+    const c = state.cards[w.du];
+    if(c && c.mastery==='master') m++;
+    else if(c && c.mastery==='learning') l++;
+    else n++;
+  });
+  return {m,l,n};
+}
+
+/* ============ SPEECH ============ */
+let dutchVoice = null;
+let voicesLoaded = false;
+
+function loadVoices(){
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  if(!voices.length) return false;
+  dutchVoice = voices.find(v=>v.lang==='nl-NL' && v.localService) ||
+               voices.find(v=>v.lang==='nl-NL') ||
+               voices.find(v=>v.lang && v.lang.startsWith('nl')) ||
+               null;
+  voicesLoaded = true;
+  return true;
+}
+
+if(window.speechSynthesis){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speak(text, opts){
+  if(!window.speechSynthesis){ return; }
+  if(!voicesLoaded) loadVoices();
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'nl-NL';
+    if(dutchVoice) u.voice = dutchVoice;
+    u.rate = (opts && opts.rate) || 0.9;
+    u.pitch = 1;
+    u.volume = 1;
+    if(opts && opts.btn){
+      const btn = opts.btn;
+      btn.classList.add('speaking');
+      u.onend = u.onerror = ()=>btn.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(u);
+  } catch(e){ /* fail silently */ }
+}
+
+function speakCurrent(){
+  if(!currentCard) return;
+  const word = currentCard.du.split('/')[0].trim();
+  const btn = document.querySelector('.flash-speak') || document.querySelector('#fb .speak-btn');
+  speak(word, {btn});
+}
+
+function speakCurrentExample(){
+  if(!currentCard || !currentCard.ex) return;
+  speak(currentCard.ex, {rate: 0.85});
+}
+
+function toggleAutoSpeak(){
+  state.autoSpeak = document.getElementById('auto-speak').checked;
+  save();
+}
+
+/* ============ NAV ============ */
+function navTo(p){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  const nb = document.querySelector('.nb[data-pg="'+p+'"]');
+  if(nb) nb.classList.add('on');
+  if(p==='home') renderHome();
+  if(p==='lib') renderLib();
+  if(p==='stats') renderStats();
+  if(p==='plan') renderPlan();
+  window.scrollTo(0,0);
+}
+
+/* ============ HOME ============ */
+function applyWelcome(){
+  const w = document.getElementById('welcome');
+  const b = document.getElementById('show-howto');
+  if(state.welcomeDismissed){ w.style.display='none'; b.style.display='inline-flex'; }
+  else { w.style.display='block'; b.style.display='none'; }
+}
+function dismissWelcome(){ state.welcomeDismissed = true; save(); applyWelcome(); }
+function showWelcome(){ state.welcomeDismissed = false; save(); applyWelcome(); window.scrollTo(0,0); }
+
+function renderHome(){
+  applyWelcome();
+  tickStreak(); save();
+  document.getElementById('auto-speak').checked = !!state.autoSpeak;
+  const due = dueCards('all');
+  const dueWeek = dueCards('week');
+  document.getElementById('h-due').textContent = due.length + ' word' + (due.length===1?'':'s');
+  document.getElementById('h-sub').textContent = due.length ? 'Words ready for spaced review' : 'No reviews due — start a new topic';
+  document.getElementById('streak-pill').textContent = '🔥 ' + state.streak + 'd';
+  document.getElementById('qa-due').textContent = due.length + ' words';
+  document.getElementById('qa-week').textContent = 'Week ' + state.currentWeek + ' • ' + dueWeek.length + ' due';
+
+  const mc = masteryCounts();
+  document.getElementById('s-known').textContent = mc.m;
+  document.getElementById('s-learn').textContent = mc.l;
+  document.getElementById('s-new').textContent = mc.n;
+  const acc = state.totalReviews ? Math.round(state.correctReviews/state.totalReviews*100)+'%' : '—';
+  document.getElementById('s-acc').textContent = acc;
+
+  document.getElementById('mb-m').style.width = (mc.m/TOTAL*100)+'%';
+  document.getElementById('mb-l').style.width = (mc.l/TOTAL*100)+'%';
+  document.getElementById('mb-n').style.width = (mc.n/TOTAL*100)+'%';
+
+  const list = document.getElementById('sec-list');
+  list.innerHTML = '';
+  TOPICS.forEach(t=>{
+    let m=0;
+    t.words.forEach(w=>{ const c=state.cards[w[0]]; if(c && c.mastery==='master') m++; });
+    const total = t.words.length;
+    const pct = Math.round(m/total*100);
+    const dueInTopic = t.words.filter(w=>{const c=state.cards[w[0]]; return !c || c.due<=now()}).length;
+    const div = document.createElement('div');
+    div.className = 'sec';
+    div.onclick = ()=>openTopic(t.id);
+    div.innerHTML = `
+      <div class="sec-row">
+        <div style="flex:1;min-width:0">
+          <div class="sec-name"><span class="week-tag">Week ${t.week}</span>${t.name}</div>
+          <div class="sec-meta">${t.desc} • ${m}/${total} mastered • ${dueInTopic} due</div>
+        </div>
+        <div class="sec-arrow">›</div>
+      </div>
+      <div class="sec-bar"><i style="width:${pct}%"></i></div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+/* ============ TOPIC ============ */
+let activeTopic = null;
+function openTopic(id){
+  activeTopic = TOPICS.find(t=>t.id===id);
+  document.getElementById('t-title').textContent = activeTopic.name;
+  document.getElementById('t-hint').textContent = activeTopic.desc + ' • Week ' + activeTopic.week + ' • ' + activeTopic.words.length + ' words';
+  const list = document.getElementById('t-list');
+  list.innerHTML = '';
+  activeTopic.words.forEach(w=>{
+    list.appendChild(buildWordCard({du:w[0],type:w[1],en:w[2],ex:w[3],hook:w[4]}));
+  });
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-topic').classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function reviewTopic(){
+  const pool = activeTopic.words.map(w=>({du:w[0],type:w[1],en:w[2],ex:w[3],hook:w[4]}));
+  startReviewWith(pool);
+}
+
+function buildWordCard(w){
+  const c = state.cards[w.du];
+  const m = c ? c.mastery : 'new';
+  const dot = m==='master'?'dot-master':(m==='learning'?'dot-learn':'dot-new');
+  const mLabel = m==='master'?'Mastered':(m==='learning'?'Learning':'New');
+  const reviewCount = c ? c.reviewCount : 0;
+  const dueIn = c ? Math.max(0, Math.round((c.due - now())/DAY)) : 0;
+  const isDue = !c || c.due <= now();
+  const dueLabel = isDue ? 'Due now' : ('Due in '+dueIn+'d');
+  const hookHTML = w.hook ? `<div class="wc-hook">${escapeHtml(w.hook)}</div>` : '';
+
+  const div = document.createElement('div');
+  div.className = 'word-card t-' + w.type;
+  div.innerHTML = `
+    <div class="wc-top">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div>
+          <div class="wc-word">${escapeHtml(w.du)}</div>
+          <span class="wc-badge b-${w.type}">${typeLabel(w.type)}</span>
+        </div>
+        <button class="speak-btn" onclick="event.stopPropagation();speak('${escapeJs(w.du)}')" aria-label="Pronounce">
+          <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+        </button>
+      </div>
+      <div class="wc-master"><span class="dot ${dot}"></span>${mLabel}</div>
+    </div>
+    <div class="wc-def">${escapeHtml(w.en)}</div>
+    <div class="wc-ex">"${escapeHtml(w.ex)}"</div>
+    ${hookHTML}
+    <div class="wc-foot">
+      <div>${reviewCount} review${reviewCount===1?'':'s'} • <span class="due-pill ${isDue?'due':''}">${dueLabel}</span></div>
+      <div class="wc-actions">
+        <button class="wc-act ${m==='master'?'on':''}" onclick="event.stopPropagation();setMastery('${escapeJs(w.du)}','master')">Mastered</button>
+        <button class="wc-act ${m==='learning'?'on':''}" onclick="event.stopPropagation();setMastery('${escapeJs(w.du)}','learning')">Learning</button>
+        <button class="wc-act ${m==='new'?'on':''}" onclick="event.stopPropagation();setMastery('${escapeJs(w.du)}','new')">New</button>
+      </div>
+    </div>
+  `;
+  return div;
+}
+
+function typeLabel(t){return {verb:'Verb',noun:'Noun',adj:'Adjective',phr:'Phrase',adv:'Other'}[t]||'Other'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeJs(s){return String(s).replace(/[\\']/g,'\\$&')}
+
+function setMastery(du, m){
+  const c = getCard(du);
+  c.mastery = m;
+  if(m==='master' && c.interval<7){ c.interval=7; c.due=now()+7*DAY; c.reps=Math.max(c.reps,3); }
+  if(m==='new'){ c.interval=0; c.due=now(); c.reps=0; }
+  save();
+  if(activeTopic) openTopic(activeTopic.id);
+  renderLib();
+}
+
+/* ============ LIBRARY ============ */
+let libFilter = 'all', libType = 'all';
+function setLibFilter(f){libFilter=f;document.querySelectorAll('#pg-lib .chip[data-f]').forEach(c=>c.classList.toggle('on',c.dataset.f===f));renderLib()}
+function setLibType(t){libType=t;document.querySelectorAll('#pg-lib .chip[data-t]').forEach(c=>c.classList.toggle('on',c.dataset.t===t));renderLib()}
+
+function renderLib(){
+  const q = (document.getElementById('lib-search').value||'').toLowerCase().trim();
+  const list = document.getElementById('lib-list');
+  list.innerHTML = '';
+  const filtered = ALL.filter(w=>{
+    if(libType!=='all' && w.type!==libType) return false;
+    const c = state.cards[w.du];
+    const m = c ? c.mastery : 'new';
+    if(libFilter==='new' && m!=='new') return false;
+    if(libFilter==='learn' && m!=='learning') return false;
+    if(libFilter==='master' && m!=='master') return false;
+    if(libFilter==='due' && c && c.due>now()) return false;
+    if(q && !(w.du.toLowerCase().includes(q) || w.en.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  document.getElementById('lib-count').textContent = filtered.length + ' words';
+  if(!filtered.length){ list.innerHTML = '<div class="empty">No words match these filters.</div>'; return; }
+  filtered.slice(0,200).forEach(w => list.appendChild(buildWordCard(w)));
+  if(filtered.length>200){
+    const more = document.createElement('div');
+    more.className = 'empty';
+    more.textContent = `Showing first 200 of ${filtered.length}. Use search or filters to narrow down.`;
+    list.appendChild(more);
+  }
+}
+
+/* ============ REVIEW ============ */
+let reviewPool = [], reviewIdx = 0, reviewCorrect = 0, reviewLen = 0, currentCard = null;
+
+function startReview(scope){
+  scope = scope||'due';
+  let pool = scope==='week' ? dueCards('week') : dueCards('all');
+  if(!pool.length) pool = scope==='week' ? ALL.filter(w=>{const wk=PLAN.find(p=>p.week===state.currentWeek); return wk&&wk.sections.includes(w.topic)}) : ALL.slice();
+  startReviewWith(shuffle(pool).slice(0,15));
+}
+
+function startReviewWith(pool){
+  if(!pool.length){ alert('No words to review.'); return; }
+  reviewPool = pool;
+  reviewIdx = 0; reviewCorrect = 0;
+  reviewLen = Math.min(15, pool.length);
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-review').classList.add('on');
+  document.getElementById('r-flash-area').style.display = 'block';
+  document.getElementById('r-done-area').style.display = 'none';
+  document.getElementById('r-meta').style.display = 'flex';
+  showCard();
+  window.scrollTo(0,0);
+}
+
+function showCard(){
+  if(reviewIdx >= reviewLen){ showReviewDone(); return; }
+  const w = reviewPool[reviewIdx];
+  currentCard = w;
+  const $ = id => document.getElementById(id);
+  const ff = $('ff'), fb = $('fb'), flash = $('flash');
+  if(!ff || !fb || !flash){ console.warn('review UI not ready'); return; }
+  if($('r-prog-text')) $('r-prog-text').textContent = (reviewIdx+1)+' / '+reviewLen;
+  if($('r-prog-bar')) $('r-prog-bar').style.width = (reviewIdx/reviewLen*100)+'%';
+  if($('r-streak')) $('r-streak').textContent = reviewCorrect+' ✓';
+  ff.className = 'flash-face flash-front t-'+w.type;
+  fb.className = 'flash-face flash-back t-'+w.type;
+  if($('ff-type')) $('ff-type').textContent = typeLabel(w.type).toUpperCase();
+  if($('ff-word')) $('ff-word').textContent = w.du;
+  if($('fb-type')) $('fb-type').textContent = typeLabel(w.type).toUpperCase();
+  if($('fb-word')) $('fb-word').textContent = w.du;
+  if($('fb-def')) $('fb-def').textContent = w.en;
+  if($('fb-ex')) $('fb-ex').textContent = '"'+w.ex+'"';
+  const hookEl = $('fb-hook');
+  if(hookEl){
+    if(w.hook){ hookEl.style.display='block'; hookEl.textContent = w.hook; }
+    else hookEl.style.display='none';
+  }
+  flash.classList.remove('flip');
+  if($('rate-row')) $('rate-row').style.display = 'none';
+  if(state.autoSpeak){
+    setTimeout(()=>{
+      try{ speak(w.du.split('/')[0].trim(), {btn: document.querySelector('.flash-speak')}); }
+      catch(e){ /* never let speech break the review */ }
+    }, 300);
+  }
+}
+
+function flipCard(){
+  const f = document.getElementById('flash');
+  if(!f.classList.contains('flip')){
+    f.classList.add('flip');
+    document.getElementById('rate-row').style.display = 'grid';
+  }
+}
+
+function rate(r){
+  if(!currentCard) return;
+  const rateRow = document.getElementById('rate-row');
+  if(rateRow) rateRow.style.display = 'none';
+  const c = getCard(currentCard.du);
+  applySRS(c, r);
+  state.totalReviews++;
+  if(r>=1) { state.correctReviews++; reviewCorrect++; }
+  state.todayCount++;
+  tickStreak();
+  save();
+  reviewIdx++;
+  const flash = document.getElementById('flash');
+  if(flash) flash.classList.remove('flip');
+  setTimeout(showCard, 350);
+}
+
+function cancelReview(){ navTo('home'); }
+
+function showReviewDone(){
+  const pct = reviewLen ? Math.round(reviewCorrect/reviewLen*100) : 0;
+  let msg = pct>=80 ? 'Excellent work — these are sticking!' : pct>=60 ? 'Good progress. Tomorrow they\'ll feel easier.' : 'Tough session. The brain learns most from the words you struggle with.';
+  document.getElementById('r-flash-area').style.display = 'none';
+  document.getElementById('r-meta').style.display = 'none';
+  const done = document.getElementById('r-done-area');
+  done.style.display = 'block';
+  done.innerHTML = `
+    <div class="result">
+      <div class="big">${pct}%</div>
+      <div class="sub">${reviewCorrect} / ${reviewLen} remembered</div>
+      <div class="msg">${msg}</div>
+      <div class="btn-row">
+        <button class="btn" onclick="navTo('home')">Done</button>
+        <button class="btn-go" style="flex:1" onclick="startReview('due')">Review more</button>
+      </div>
+    </div>
+  `;
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ============ QUIZ ============ */
+let quizMode='multi', quizPool=[], quizIdx=0, quizCorrect=0, quizLen=10;
+
+function startQuiz(mode){
+  quizMode = mode;
+  quizPool = shuffle(dueCards('all'));
+  if(quizPool.length<4) quizPool = shuffle(ALL.slice());
+  quizIdx = 0; quizCorrect = 0;
+  quizLen = Math.min(10, quizPool.length);
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-quiz').classList.add('on');
+  nextQuizQ();
+  window.scrollTo(0,0);
+}
+
+function nextQuizQ(){
+  if(quizIdx>=quizLen){ showQuizDone(); return; }
+  document.getElementById('q-prog-text').textContent = (quizIdx+1)+' / '+quizLen;
+  document.getElementById('q-prog-bar').style.width = (quizIdx/quizLen*100)+'%';
+  document.getElementById('q-score').textContent = quizCorrect+' ✓';
+  const w = quizPool[quizIdx];
+  const others = shuffle(ALL.filter(x=>x.du!==w.du)).slice(0,3);
+  let prompt, target, opts;
+  if(quizMode==='multi'){
+    prompt = 'What does this Dutch word mean?';
+    target = w.en;
+    opts = shuffle([w.en, ...others.map(x=>x.en)]);
+  } else {
+    prompt = 'Which Dutch word means this?';
+    target = w.du;
+    opts = shuffle([w.du, ...others.map(x=>x.du)]);
+  }
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = `
+    <div class="ex-q">
+      <div class="ex-prompt">${prompt}</div>
+      <div class="ex-word">${escapeHtml(quizMode==='multi'?w.du:w.en)}</div>
+    </div>
+    <div id="opts"></div>
+    <div class="ex-feedback" id="qfb"></div>
+    <button class="btn-go" id="q-next" style="display:none" onclick="advanceQuiz()">Next →</button>
+  `;
+  const oc = document.getElementById('opts');
+  opts.forEach(o=>{
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o;
+    b.onclick = ()=>quizPick(b, o, target, w);
+    oc.appendChild(b);
+  });
+}
+
+function quizPick(btn, picked, target, w){
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const c = getCard(w.du);
+  state.totalReviews++;
+  state.todayCount++;
+  if(picked===target){
+    btn.classList.add('correct');
+    quizCorrect++;
+    state.correctReviews++;
+    applySRS(c, 2);
+    showFb(true, '✓ Correct! '+(w.hook||''));
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.opt').forEach(b=>{ if(b.textContent===target) b.classList.add('correct'); });
+    applySRS(c, 0);
+    showFb(false, '✗ Correct: '+target+'. '+(w.hook||''));
+  }
+  tickStreak();
+  save();
+  document.getElementById('q-next').style.display = 'block';
+}
+
+function showFb(ok, t){
+  const fb = document.getElementById('qfb');
+  fb.textContent = t;
+  fb.className = 'ex-feedback show ' + (ok?'ok':'bad');
+}
+
+function advanceQuiz(){ quizIdx++; nextQuizQ(); }
+
+function showQuizDone(){
+  const pct = quizLen?Math.round(quizCorrect/quizLen*100):0;
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="result">
+      <div class="big">${pct}%</div>
+      <div class="sub">${quizCorrect} / ${quizLen} correct</div>
+      <div class="msg">${pct>=80?'Strong! These words are settling in.':pct>=60?'Decent. Review the misses in flashcard mode.':'Tough. Open the topic and read each word + memory hook before retrying.'}</div>
+      <div class="btn-row">
+        <button class="btn" onclick="navTo('home')">Home</button>
+        <button class="btn-go" style="flex:1" onclick="startQuiz('${quizMode}')">Retry</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ============ STATS ============ */
+function renderStats(){
+  document.getElementById('st-total').textContent = state.totalReviews;
+  document.getElementById('st-streak').textContent = state.streak;
+  const acc = state.totalReviews ? Math.round(state.correctReviews/state.totalReviews*100)+'%' : '—';
+  document.getElementById('st-acc').textContent = acc;
+  document.getElementById('st-due').textContent = dueCards('all').length;
+
+  const mc = masteryCounts();
+  document.getElementById('sb-m').style.width = (mc.m/TOTAL*100)+'%';
+  document.getElementById('sb-l').style.width = (mc.l/TOTAL*100)+'%';
+  document.getElementById('sb-n').style.width = (mc.n/TOTAL*100)+'%';
+  document.getElementById('sb-mn').textContent = mc.m;
+  document.getElementById('sb-ln').textContent = mc.l;
+  document.getElementById('sb-nn').textContent = mc.n;
+
+  const cards = Object.entries(state.cards).map(([du,c])=>({du, ...c, w:BY_KEY[du]})).filter(x=>x.w);
+  const mostReviewed = cards.slice().sort((a,b)=>(b.reviewCount||0)-(a.reviewCount||0)).slice(0,5);
+  const most = document.getElementById('st-most');
+  most.innerHTML = '';
+  if(!mostReviewed.length || mostReviewed[0].reviewCount===0) most.innerHTML = '<div class="empty">No reviews yet — start a session!</div>';
+  else mostReviewed.forEach(c => most.appendChild(buildWordCard(c.w)));
+
+  const weak = cards.filter(c=>{
+    const r = c.ratings||[];
+    const f = r.filter(x=>x===0).length;
+    return r.length>=3 && (f/r.length)>=0.4;
+  }).sort((a,b)=>{
+    const fa = (a.ratings||[]).filter(x=>x===0).length;
+    const fb = (b.ratings||[]).filter(x=>x===0).length;
+    return fb-fa;
+  }).slice(0,8);
+  const weakEl = document.getElementById('st-weak');
+  weakEl.innerHTML = '';
+  if(!weak.length) weakEl.innerHTML = '<div class="empty">No weak words yet — keep practicing.</div>';
+  else weak.forEach(c => weakEl.appendChild(buildWordCard(c.w)));
+}
+
+/* ============ PLAN ============ */
+function renderPlan(){
+  const start = new Date(state.startDate);
+  const end = new Date(start.getTime()+27*DAY);
+  const fmt = d => d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  document.getElementById('plan-dates').textContent = `Started ${fmt(start)} • Mock exam ${fmt(end)}`;
+  const list = document.getElementById('plan-list');
+  list.innerHTML = '';
+  PLAN.forEach((p,i)=>{
+    const wkStart = new Date(start.getTime()+p.dayStart*DAY);
+    const wkEnd = new Date(start.getTime()+p.dayEnd*DAY);
+    const isCurrent = state.currentWeek===p.week;
+    const sectionNames = p.sections.map(id=>TOPICS.find(t=>t.id===id).name).join(' • ');
+    const totalWords = p.sections.reduce((a,id)=>a+TOPICS.find(t=>t.id===id).words.length,0);
+    let mWk = 0;
+    p.sections.forEach(id=>TOPICS.find(t=>t.id===id).words.forEach(w=>{const c=state.cards[w[0]];if(c&&c.mastery==='master')mWk++}));
+    const div = document.createElement('div');
+    div.className = 'week-block';
+    if(isCurrent) div.style.borderColor='var(--accent2)';
+    div.innerHTML = `
+      <div class="wb-head">
+        <div class="wb-name">Week ${p.week}: ${p.focus}${isCurrent?' • current':''}</div>
+        <div class="wb-target">${totalWords} words</div>
+      </div>
+      <div class="wb-dates">${fmt(wkStart)} → ${fmt(wkEnd)}</div>
+      <div class="wb-task">${p.target}</div>
+      <div class="wb-task">${sectionNames}</div>
+      <div class="wb-task">${p.milestone}</div>
+      <div style="margin-top:8px;font-size:12px;color:var(--ink2)">${mWk}/${totalWords} mastered</div>
+      <div class="sec-bar"><i style="width:${Math.round(mWk/totalWords*100)}%"></i></div>
+      <div style="margin-top:10px"><button class="btn" onclick="setWeek(${p.week})" style="width:100%">${isCurrent?'Current focus':'Set as current week'}</button></div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function setWeek(n){
+  state.currentWeek = n;
+  save();
+  renderPlan();
+}
+
+function resetAll(){
+  if(confirm('Reset all progress? This cannot be undone.')){
+    state = JSON.parse(JSON.stringify(defaultState));
+    state.startDate = today();
+    save();
+    navTo('home');
+  }
+}
+
+/* ============ EXPORT / IMPORT ============ */
+function showSyncMsg(text, ok){
+  const m = document.getElementById('sync-msg');
+  m.textContent = text;
+  m.className = 'sync-msg show ' + (ok?'ok':'bad');
+  setTimeout(()=>{ m.classList.remove('show'); }, 5000);
+}
+
+function exportProgress(){
+  try{
+    const payload = { app:'dutch-a2', version:2, exportedAt: new Date().toISOString(), state: state };
+    const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0,10);
+    a.href = url;
+    a.download = `dutch-a2-progress-${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 100);
+    showSyncMsg('Progress exported. Save the file somewhere you can access on your other device (email it to yourself, save to cloud drive).', true);
+  } catch(e){
+    showSyncMsg('Export failed: ' + e.message, false);
+  }
+}
+
+function importProgress(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      const incoming = data.state || data;
+      if(!incoming || !incoming.cards){ throw new Error('Not a valid progress file'); }
+      const incomingMastered = Object.values(incoming.cards||{}).filter(c=>c.mastery==='master').length;
+      const currentMastered = Object.values(state.cards||{}).filter(c=>c.mastery==='master').length;
+      const incomingReviews = incoming.totalReviews || 0;
+      const currentReviews = state.totalReviews || 0;
+      const ok = confirm(
+        `Import this progress?\n\n` +
+        `Imported file: ${incomingMastered} mastered, ${incomingReviews} reviews\n` +
+        `Current device: ${currentMastered} mastered, ${currentReviews} reviews\n\n` +
+        `This will REPLACE your current progress on this device.`
+      );
+      if(!ok){ ev.target.value=''; return; }
+      state = Object.assign({}, defaultState, incoming);
+      save();
+      showSyncMsg(`Imported successfully! ${incomingMastered} mastered words restored.`, true);
+      renderPlan();
+      renderHome();
+    } catch(err){
+      showSyncMsg('Import failed: ' + err.message + '. Make sure you selected a valid export file.', false);
+    }
+    ev.target.value = '';
+  };
+  reader.onerror = function(){ showSyncMsg('Could not read file.', false); ev.target.value=''; };
+  reader.readAsText(file);
+}
+
+/* ============ INIT ============ */
+tickStreak(); save();
+renderHome();
+</script>
+</body>
+</html>
