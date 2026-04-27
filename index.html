@@ -219,11 +219,37 @@
   .welcome-title{font-size:16px;font-weight:600;color:var(--accent)}
   .welcome-close{background:none;border:none;font-size:24px;line-height:1;color:var(--ink3);cursor:pointer;padding:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:inherit}
   .welcome-close:active{color:var(--ink)}
-  .welcome-got{margin-top:8px;background:var(--accent2);color:#fff;border:none;padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;width:100%}
+  .welcome-got{margin-top:0;background:var(--accent2);color:#fff;border:none;padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;width:100%}
   .welcome-got:active{background:var(--accent)}
-  .show-howto{background:none;border:1px solid var(--line);color:var(--ink2);font-size:12px;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit;margin-bottom:12px;display:flex;align-items:center;gap:5px}
+  .welcome-tip{background:var(--accent-soft);color:var(--accent);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5;margin-bottom:10px}
+  .welcome-tip strong{display:block;margin-bottom:2px}
+  .show-howto{background:none;border:1px solid var(--line);color:var(--ink2);font-size:12px;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
   .show-howto::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--bg);font-weight:600;font-size:11px}
   .show-howto:active{background:var(--bg)}
+  .home-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .known-pill{background:var(--accent-soft);border:1px solid var(--accent2);color:var(--accent);font-size:12px;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;font-weight:500}
+  .known-pill:active{background:var(--accent2);color:#fff}
+  .known-pill svg{stroke:currentColor;fill:none}
+  /* known picker */
+  .known-summary{display:flex;justify-content:space-between;align-items:center;background:var(--accent-soft);color:var(--accent);padding:10px 14px;border-radius:10px;margin-bottom:12px;font-size:14px}
+  .btn-small{background:none;border:1px solid var(--accent);color:var(--accent);font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
+  .btn-small:active{background:var(--accent);color:#fff}
+  .known-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;cursor:pointer;border-left:4px solid var(--line)}
+  .known-row.t-verb{border-left-color:var(--c-verb)}
+  .known-row.t-noun{border-left-color:var(--c-noun)}
+  .known-row.t-adj{border-left-color:var(--c-adj)}
+  .known-row.t-phr{border-left-color:var(--c-phr)}
+  .known-row.t-adv{border-left-color:var(--c-adv)}
+  .known-row.is-known{background:var(--c-adj-bg);border-color:var(--c-adj)}
+  .known-row:active{transform:scale(.99)}
+  .known-row .du{font-size:15px;font-weight:600;font-family:Georgia,serif}
+  .known-row .en{font-size:12px;color:var(--ink2);margin-top:1px}
+  .known-row .check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:transparent;transition:all .15s}
+  .known-row.is-known .check{background:var(--c-adj);border-color:var(--c-adj);color:#fff}
+  .known-row .check svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .known-topic-head{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin:14px 0 6px;padding:0 4px}
+  .known-topic-head:first-child{margin-top:0}
+  .empty{text-align:center;padding:30px;color:var(--ink2);font-size:13px}
   .sync-row{display:flex;gap:8px;margin-bottom:8px}
   .sync-row .btn{flex:1}
   .sync-msg{padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:10px;display:none;line-height:1.4}
@@ -304,10 +330,20 @@
         </div>
       </div>
     </div>
+    <div class="welcome-tip">
+      <strong>Already know some words?</strong>
+      After dismissing, tap "Mark words you already know" on the home screen to skip them from study.
+    </div>
     <button class="welcome-got" onclick="dismissWelcome()">Got it, let's start →</button>
   </div>
 
-  <button class="show-howto" id="show-howto" onclick="showWelcome()" style="display:none">How to use this app</button>
+  <div class="home-pills">
+    <button class="show-howto" id="show-howto" onclick="showWelcome()" style="display:none">How to use this app</button>
+    <button class="known-pill" id="known-pill" onclick="openKnownPicker()">
+      <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+      Mark words you already know
+    </button>
+  </div>
 
   <div class="hero">
     <div class="due">Today's review</div>
@@ -392,6 +428,24 @@
   </div>
   <div id="lib-count" class="lead"></div>
   <div id="lib-list"></div>
+</div>
+
+<!-- KNOWN PICKER -->
+<div class="pg" id="pg-known">
+  <button class="back" onclick="closeKnownPicker()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Done</button>
+  <h2>Words you already know</h2>
+  <p class="lead">Tap any word you already know to skip it from new-word study. You can change this any time.</p>
+  <div class="known-summary">
+    <div><strong id="known-count">0</strong> marked as known</div>
+    <button class="btn-small" onclick="clearKnownMarks()">Clear all</button>
+  </div>
+  <input type="search" class="search" id="known-search" placeholder="Search Dutch or English..." oninput="renderKnownPicker()">
+  <div class="ctrl">
+    <button class="chip on" data-kf="all" onclick="setKnownFilter('all')">All topics</button>
+    <button class="chip" data-kf="unknown" onclick="setKnownFilter('unknown')">Not yet marked</button>
+    <button class="chip" data-kf="known" onclick="setKnownFilter('known')">Marked known</button>
+  </div>
+  <div id="known-list"></div>
 </div>
 
 <!-- TOPIC VIEW -->
@@ -1233,6 +1287,108 @@ function speakCurrentExample(){
 function toggleAutoSpeak(){
   state.autoSpeak = document.getElementById('auto-speak').checked;
   save();
+}
+
+/* ============ KNOWN PICKER ============ */
+let knownFilter = 'all';
+
+function openKnownPicker(){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-known').classList.add('on');
+  document.getElementById('known-search').value = '';
+  knownFilter = 'all';
+  document.querySelectorAll('#pg-known .chip').forEach(c=>c.classList.toggle('on', c.dataset.kf==='all'));
+  renderKnownPicker();
+  window.scrollTo(0,0);
+}
+
+function closeKnownPicker(){ navTo('home'); }
+
+function setKnownFilter(f){
+  knownFilter = f;
+  document.querySelectorAll('#pg-known .chip').forEach(c=>c.classList.toggle('on', c.dataset.kf===f));
+  renderKnownPicker();
+}
+
+function isPreKnown(du){
+  const c = state.cards[du];
+  return c && c.mastery==='master' && c.preKnown===true;
+}
+
+function toggleKnown(du){
+  const c = getCard(du);
+  if(isPreKnown(du)){
+    c.mastery = 'new';
+    c.preKnown = false;
+    c.interval = 0;
+    c.due = now();
+    c.reps = 0;
+  } else {
+    c.mastery = 'master';
+    c.preKnown = true;
+    c.interval = 14;
+    c.due = now() + 14*DAY;
+    c.reps = 3;
+  }
+  save();
+  renderKnownPicker();
+}
+
+function clearKnownMarks(){
+  if(!confirm('Unmark all words you marked as known?')) return;
+  Object.keys(state.cards).forEach(du=>{
+    const c = state.cards[du];
+    if(c.preKnown){
+      c.mastery = 'new'; c.preKnown = false; c.interval = 0; c.due = now(); c.reps = 0;
+    }
+  });
+  save();
+  renderKnownPicker();
+}
+
+function renderKnownPicker(){
+  const q = (document.getElementById('known-search').value||'').toLowerCase().trim();
+  const list = document.getElementById('known-list');
+  list.innerHTML = '';
+  let knownTotal = 0;
+  ALL.forEach(w=>{ if(isPreKnown(w.du)) knownTotal++; });
+  document.getElementById('known-count').textContent = knownTotal;
+
+  let any = false;
+  TOPICS.forEach(t=>{
+    const filtered = t.words.filter(arr=>{
+      const w = {du:arr[0], en:arr[2]};
+      const known = isPreKnown(w.du);
+      if(knownFilter==='known' && !known) return false;
+      if(knownFilter==='unknown' && known) return false;
+      if(q && !(w.du.toLowerCase().includes(q) || w.en.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    if(!filtered.length) return;
+    any = true;
+    const head = document.createElement('div');
+    head.className = 'known-topic-head';
+    head.textContent = t.name + ' • Week ' + t.week;
+    list.appendChild(head);
+    filtered.forEach(arr=>{
+      const w = {du:arr[0], type:arr[1], en:arr[2]};
+      const known = isPreKnown(w.du);
+      const div = document.createElement('div');
+      div.className = 'known-row t-' + w.type + (known?' is-known':'');
+      div.onclick = ()=>toggleKnown(w.du);
+      div.innerHTML = `
+        <div style="flex:1;min-width:0">
+          <div class="du">${escapeHtml(w.du)}</div>
+          <div class="en">${escapeHtml(w.en)}</div>
+        </div>
+        <div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      `;
+      list.appendChild(div);
+    });
+  });
+  if(!any){
+    list.innerHTML = '<div class="empty">No words match these filters.</div>';
+  }
 }
 
 /* ============ NAV ============ */
